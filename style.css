@@ -59,52 +59,6 @@ h1, h2, h3 {
    line-height: 1.25;
 }
 
-/* Return Home link */
-.navigate_links {
-    list-style: none;
-}
-
-.navigate_links li {
-    display: inline-block;
-    padding: 0px 20px;
-}
-
-.navigate_links li a {
-    display: inline-block;
-    padding: 12px;
-    border: 2px solid transparent;
-    border-radius: 4px;
-    transition: all 0.3s ease-in-out 0s;
-}
-
-div nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 10%;
-}
-
-button {
-    padding: 9px 12px;
-    border-radius: 15px;
-    background-color: rgb(89, 61, 248);
-    color: rgb(243, 236, 236);
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out 0s;
-}
-
-.navigate_links li a:hover {
-    color: darkgreen;
-    background-color: #e8f5e9;
-    border-color: blue;
-    box-shadow: 3px 3px 3px red, 3px 3px 3px blue;
-}
-
-button:hover {
-    background-color: darkgreen;
-    color: white;
-}
 a {
    color: #1f6f78;
    font-weight: 700;
