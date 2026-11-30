@@ -1,49 +1,243 @@
 <!DOCTYPE html>
+
+<!-- ======================================================================
+   VoCanary - French Course
+   CSIT 337 - Option 4: Duolingo-Style Language Learning App
+
+   WHAT THIS PAGE DOES
+   The French course page. It shows the list of lessons (with
+   Start buttons), facts about the French language, a culture
+   corner, a phrasebook of every word in the course, and
+   pronunciation tips.
+
+   TEAM CONTRIBUTIONS
+   Arohi Vaghani - HTML structure and styling: the course header with
+                   the CSS flag, the lesson list (flexbox rows), the
+                   culture cards and the phrasebook (column-count).
+   Aboubacar     - Researched and wrote the language facts, culture
+                   corner, phrasebook list and pronunciation tips.
+   Both          - Testing and debugging.
+
+   SOURCES FOR THE LANGUAGE FACTS
+   - OIF, "The French Language Worldwide" (2022):
+     https://observatoire.francophonie.org/
+   - French Ministry for Europe and Foreign Affairs, "The French
+     language in figures": https://www.diplomatie.gouv.fr/
+
+   REFERENCES WE USED WHILE RESEARCHING
+   - W3Schools, CSS Multiple Columns: https://www.w3schools.com/css/css3_multiple_columns.asp
+   - W3Schools, CSS Flexbox: https://www.w3schools.com/css/css3_flexbox.asp
+
+   NOTE: HTML5 + CSS3 only (no JavaScript), using what we covered in
+   Lectures 2-5. All styling is in the shared external file style.css.
+
+   FONT: "Lato" from Google Fonts (SIL Open Font License)
+         https://fonts.google.com/specimen/Lato
+   IMAGES: none - the canary logo and the flags are drawn with CSS
+           (see style.css).
+   ====================================================================== -->
+
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language Learning Lesson</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <a href="index.html">Return Home</a>
+   <head>
+      <!-- UTF-8 lets us type accented letters like é and ñ directly. -->
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <!-- meta elements help search engines catalog the site (Lecture 3). -->
+      <meta name="description" content="Learn beginner French with VoCanary: greetings, food and numbers." />
+      <meta name="keywords" content="learn Spanish, learn French, language lessons, vocabulary, quiz" />
+      <title>French Course | VoCanary</title>
+      <!-- Google Fonts: Lato. The & in the URL is written as the
+           character entity &amp; (Lecture 3: special characters). -->
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <!-- Our external style sheet, shared by every page (Lecture 4). -->
+      <link rel="stylesheet" type="text/css" href="style.css" />
+   </head>
 
-    <!-- Header Section -->
-    <header>
-        <h1 lang="es">Bonjour! - French Lesson 1</h1>
-        <p>Welcome to your daily vocabulary and phrase practice.</p>
-    </header>
+   <body>
 
-    <!-- Vocabulary Section -->
-    <section>
-        <h2>Core Vocabulary</h2>
-        <ul>
-            <li lang="es"><strong>Bonjour</strong> — Good morning</li>
-            <li lang="es"><strong>S'il vous plaît</strong> — Please</li>
-            <li lang="es"><strong>Merci</strong> — Thank you</li>
-        </ul>
-    </section>
+      <!-- ============ TOP BAR (same on every page) ============ -->
+      <header class="topbar">
+         <!-- LOGO: a small canary drawn with CSS + the name. Each empty
+              span is one part of the bird (style.css). -->
+         <a class="logo" href="index.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <nav>
+            <ul class="menu">
+               <li><a href="index.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu: the nested list appears on :hover (Lecture 4) -->
+                  <a href="index.html#languages">Languages &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </nav>
+      </header>
 
-    <!-- Interactive / Practice Section -->
-    <section>
-        <h2>Quick Practice</h2>
-        <p>Translate the following phrase into French:</p>
-        <p><em>"Good morning"</em></p>
-        <form>
-            <input type="text" placeholder="Type your answer here..." required>
-            <button type="submit">Check Answer</button>
-        </form>
-    </section>
+      <main>
 
-    <!-- Audio / Media Section -->
-    <section>
-        <h2>Listening Exercise</h2>
-        <audio controls>
-            <source src="audio-sample.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-        </section>
-    </section>
+         <!-- ============ COURSE HEADER ============ -->
+         <section class="card course-header">
+            <div class="flag flag-fr"></div>
+            <div>
+               <h1>French <span lang="fr">(Fran&ccedil;ais)</span></h1>
+               <p>3 lessons &middot; 26 words &middot; 90 XP</p>
+            </div>
+         </section>
 
-</body>
+         <!-- ============ LESSON LIST ============ -->
+         <!-- An ordered list, because lessons are done in order. Each row
+              is a flex container (style.css): number circle,
+              title, then a Start button pushed to the right. -->
+         <section class="card">
+            <h2>Lessons</h2>
+            <ol class="lesson-list">
+               <li class="lesson-row">
+                  <span class="num">1</span>
+                  <div class="info">
+                     <h3>Greetings &amp; Polite Phrases</h3>
+                     <p>8 words &middot; 30 XP</p>
+                  </div>
+                  <a class="btn" href="french-lesson1.html">Start</a>
+               </li>
+               <li class="lesson-row">
+                  <span class="num">2</span>
+                  <div class="info">
+                     <h3>Food &amp; Drinks</h3>
+                     <p>8 words &middot; 30 XP</p>
+                  </div>
+                  <a class="btn" href="french-lesson2.html">Start</a>
+               </li>
+               <li class="lesson-row">
+                  <span class="num">3</span>
+                  <div class="info">
+                     <h3>Numbers 1-10</h3>
+                     <p>10 words &middot; 30 XP</p>
+                  </div>
+                  <a class="btn" href="french-lesson3.html">Start</a>
+               </li>
+               <li class="lesson-row locked">
+                  <!-- Not a link yet: the "coming soon" lesson. -->
+                  <span class="num">4</span>
+                  <div class="info">
+                     <h3>Colors</h3>
+                     <p>Coming soon</p>
+                  </div>
+               </li>
+            </ol>
+         </section>
+
+         <!-- ============ ABOUT THE LANGUAGE (table, Lecture 3) ============ -->
+         <section class="card">
+            <h2>About French</h2>
+            <table class="facts">
+               <caption>French around the world</caption>
+               <tfoot>
+                  <tr>
+                     <td colspan="2">Source: Organisation internationale de la Francophonie (OIF), 2022 report</td>
+                  </tr>
+               </tfoot>
+               <tbody>
+                  <tr>
+                     <th>Speakers worldwide</th>
+                     <td>About 321 million (2022 count)</td>
+                  </tr>
+                  <tr>
+                     <th>World ranking</th>
+                     <td>5th most spoken language</td>
+                  </tr>
+                  <tr>
+                     <th>Official language of</th>
+                     <td>32 states and governments</td>
+                  </tr>
+                  <tr>
+                     <th>Where speakers live</th>
+                     <td>About 62% live in Africa</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- ============ CULTURE CORNER ============ -->
+         <!-- Each fact is an <article> (Lecture 3: self-contained content).
+              The three articles sit side by side with flexbox. -->
+         <section class="card">
+            <h2>Culture corner</h2>
+            <div class="culture">
+               <article class="culture-item">
+                  <h3 lang="fr">La bise</h3>
+                  <p>Friends in France often greet each other with light kisses on the cheeks. How many kisses depends on the region: usually two, sometimes three or four!</p>
+               </article>
+               <article class="culture-item">
+                  <h3 lang="fr">Le 14 juillet</h3>
+                  <p>July 14 (Bastille Day) is France's national holiday, celebrated with a military parade in Paris and fireworks across the country.</p>
+               </article>
+               <article class="culture-item">
+                  <h3 lang="fr">La baguette</h3>
+                  <p>The French baguette is so important that in 2022 UNESCO added its craft and culture to its list of Intangible Cultural Heritage.</p>
+               </article>
+            </div>
+         </section>
+
+         <!-- ============ PHRASEBOOK (multicolumn layout, Lecture 5) ============ -->
+         <section class="card">
+            <h2>Phrasebook</h2>
+            <p>All 26 words in this course in one place.</p>
+            <ul class="phrasebook">
+               <li><span class="word" lang="fr">Bonjour</span> - Hello / Good morning</li>
+               <li><span class="word" lang="fr">Bonsoir</span> - Good evening</li>
+               <li><span class="word" lang="fr">Salut</span> - Hi (casual)</li>
+               <li><span class="word" lang="fr">Au revoir</span> - Goodbye</li>
+               <li><span class="word" lang="fr">S'il vous pla&icirc;t</span> - Please</li>
+               <li><span class="word" lang="fr">Merci</span> - Thank you</li>
+               <li><span class="word" lang="fr">Comment &ccedil;a va ?</span> - How's it going?</li>
+               <li><span class="word" lang="fr">Je m'appelle...</span> - My name is...</li>
+               <li><span class="word" lang="fr">l'eau</span> - water</li>
+               <li><span class="word" lang="fr">le pain</span> - bread</li>
+               <li><span class="word" lang="fr">la pomme</span> - apple</li>
+               <li><span class="word" lang="fr">le fromage</span> - cheese</li>
+               <li><span class="word" lang="fr">le lait</span> - milk</li>
+               <li><span class="word" lang="fr">le caf&eacute;</span> - coffee</li>
+               <li><span class="word" lang="fr">Je voudrais...</span> - I would like...</li>
+               <li><span class="word" lang="fr">L'addition, s'il vous pla&icirc;t</span> - The check, please</li>
+               <li><span class="word" lang="fr">un</span> - 1 (one)</li>
+               <li><span class="word" lang="fr">deux</span> - 2 (two)</li>
+               <li><span class="word" lang="fr">trois</span> - 3 (three)</li>
+               <li><span class="word" lang="fr">quatre</span> - 4 (four)</li>
+               <li><span class="word" lang="fr">cinq</span> - 5 (five)</li>
+               <li><span class="word" lang="fr">six</span> - 6 (six)</li>
+               <li><span class="word" lang="fr">sept</span> - 7 (seven)</li>
+               <li><span class="word" lang="fr">huit</span> - 8 (eight)</li>
+               <li><span class="word" lang="fr">neuf</span> - 9 (nine)</li>
+               <li><span class="word" lang="fr">dix</span> - 10 (ten)</li>
+            </ul>
+         </section>
+
+         <!-- ============ PRONUNCIATION TIPS (details/summary, Lecture 3) ============ -->
+         <section class="card">
+            <h2>Pronunciation tips</h2>
+            <details class="answer-key">
+               <summary>Click to see 5 sounds to know in French</summary>
+               <ul>
+                  <li><strong>Final consonants</strong> are usually silent: <em>salut</em> sounds like "sah-LOO".</li>
+                  <li><strong>eau</strong> sounds like "oh": <em>l'eau</em> = "LOH".</li>
+                  <li><strong>&ccedil;</strong> always sounds like "s": <em>&ccedil;a va</em> = "sah VAH".</li>
+                  <li><strong>r</strong> is made in the back of the throat, a little like a soft gargle.</li>
+                  <li><strong>oi</strong> sounds like "wah": <em>trois</em> = "TWAH", <em>noir</em> = "NWAHR".</li>
+               </ul>
+            </details>
+         </section>
+
+      </main>
+
+   </body>
 </html>

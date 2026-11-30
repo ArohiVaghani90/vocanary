@@ -1,5 +1,276 @@
 <!DOCTYPE html>
+
+<!-- ======================================================================
+   VoCanary - Learn Spanish and French
+   CSIT 337 - Option 4: Duolingo-Style Language Learning App
+
+   WHAT THIS PAGE DOES
+   The landing page. It introduces VoCanary, shows quick site stats,
+   lets the user pick a language (Spanish or French), explains how
+   lessons work, offers flip-style flashcards to try a few words,
+   shows what is in each course, and answers common questions.
+
+   TEAM CONTRIBUTIONS
+   Arohi Vaghani - HTML structure of this page (hero with the CSS
+                   canary mascot, stats strip, language cards, "how
+                   it works" list, flashcards, course table, FAQ)
+                   and all of its styling in style.css.
+   Aboubacar     - Wrote the course overview table, the flashcard
+                   words, the "How it works" text explaining how
+                   answers are checked, and the FAQ answers.
+   Both          - Tested links between pages, checked the page with
+                   the W3C validator (validator.w3.org).
+
+   REFERENCES WE USED WHILE RESEARCHING
+   - W3Schools, CSS Dropdowns: https://www.w3schools.com/css/css_dropdowns.asp
+   - W3Schools, HTML <details> tag: https://www.w3schools.com/tags/tag_details.asp
+   - W3Schools, HTML entities: https://www.w3schools.com/html/html_entities.asp
+
+   NOTE: HTML5 + CSS3 only (no JavaScript), using what we covered in
+   Lectures 2-5. All styling is in the shared external file style.css.
+
+   FONT: "Lato" from Google Fonts (SIL Open Font License)
+         https://fonts.google.com/specimen/Lato
+   IMAGES: none - the canary logo and the flags are drawn with CSS
+           (see style.css).
+   ====================================================================== -->
+
 <html lang="en">
+   <head>
+      <!-- UTF-8 lets us type accented letters like é and ñ directly. -->
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <!-- meta elements help search engines catalog the site (Lecture 3). -->
+      <meta name="description" content="VoCanary is a free website for learning beginner Spanish and French with bite-sized lessons and quizzes." />
+      <meta name="keywords" content="learn Spanish, learn French, language lessons, vocabulary, quiz" />
+      <title>Learn Spanish and French | VoCanary</title>
+      <!-- Google Fonts: Lato. The & in the URL is written as the
+           character entity &amp; (Lecture 3: special characters). -->
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <!-- Our external style sheet, shared by every page (Lecture 4). -->
+      <link rel="stylesheet" type="text/css" href="style.css" />
+   </head>
+
+   <body>
+
+      <!-- ============ TOP BAR (same on every page) ============ -->
+      <header class="topbar">
+         <!-- LOGO: a small canary drawn with CSS + the name. Each empty
+              span is one part of the bird (style.css). -->
+         <a class="logo" href="index.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <nav>
+            <ul class="menu">
+               <li><a href="index.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu: the nested list appears on :hover (Lecture 4) -->
+                  <a href="index.html#languages">Languages &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </nav>
+      </header>
+
+      <main>
+
+         <!-- ============ HERO ============ -->
+         <section class="hero">
+
+            <!-- CSS-drawn canary mascot. Each empty div is one body part;
+                 the shapes and positions are set in (style.css). -->
+            <div class="mascot">
+               <div class="beak"></div>
+               <div class="body"></div>
+               <div class="wing"></div>
+               <div class="eye"></div>
+               <div class="feet"></div>
+            </div>
+
+            <div class="hero-text">
+               <h1>Learn a new language, a little at a time.</h1>
+               <p>Bite-sized lessons in <strong>Spanish</strong> and <strong>French</strong>.
+                  Learn new words, answer quick questions, and earn XP as you go.</p>
+               <!-- Internal link (#languages) jumps down this same page. -->
+               <a class="btn" href="#languages">Get started</a>
+               <a class="btn btn-secondary" href="#how">How it works</a>
+            </div>
+         </section>
+
+         <!-- ============ QUICK STATS (flexbox row) ============ -->
+         <ul class="site-stats">
+            <li><strong>2</strong> languages</li>
+            <li><strong>6</strong> lessons</li>
+            <li><strong>52</strong> words</li>
+            <li><strong>180</strong> XP to earn</li>
+         </ul>
+
+         <!-- ============ LANGUAGE PICKER ============ -->
+         <section id="languages" class="card">
+            <h2>Choose a language</h2>
+
+            <ul class="language-list">
+               <li class="language-card">
+                  <!-- Spanish flag drawn with a CSS gradient -->
+                  <div class="flag flag-es"></div>
+                  <h3>Spanish</h3>
+                  <!-- &ntilde; is the character entity for ñ (Lecture 3) -->
+                  <p lang="es"><em>Espa&ntilde;ol</em></p>
+                  <p>Greetings, food and numbers. Plus culture from Spain and Latin America.</p>
+                  <a class="btn" href="spanish.html">Start Spanish</a>
+               </li>
+
+               <li class="language-card">
+                  <!-- French flag drawn with a CSS gradient -->
+                  <div class="flag flag-fr"></div>
+                  <h3>French</h3>
+                  <!-- &ccedil; is the character entity for ç (Lecture 3) -->
+                  <p lang="fr"><em>Fran&ccedil;ais</em></p>
+                  <p>Greetings, food and numbers. Plus culture from France and beyond.</p>
+                  <a class="btn" href="french.html">Start French</a>
+               </li>
+            </ul>
+         </section>
+
+         <!-- ============ HOW IT WORKS ============ -->
+         <!-- An ordered list (ol) because the steps happen in order. -->
+         <section id="how" class="card">
+            <h2>How it works</h2>
+            <ol class="steps">
+               <li><strong>1. Learn</strong> Study the new words in the vocabulary table at the top of each lesson.</li>
+               <li><strong>2. Practice</strong> Answer multiple-choice, fill-in-the-blank and matching questions.</li>
+               <li><strong>3. Finish</strong> Press Finish lesson to collect your XP and move on!</li>
+            </ol>
+
+            <!-- details/summary (Lecture 3): click the arrow to read more. -->
+            <details class="answer-key">
+               <summary>How are my answers checked?</summary>
+               <ul>
+                  <li><strong>Multiple choice:</strong> click an answer. It turns green if it's right or red if it's wrong.</li>
+                  <li><strong>Fill in the blank:</strong> as you type, you'll see a green tick if your answer is
+                     right or close (accents, capitals and one small typo are OK), and the correct spelling is shown.</li>
+                  <li><strong>Matching:</strong> choose a meaning for every word, then open the answer key to check your matches.</li>
+               </ul>
+            </details>
+         </section>
+
+         <!-- ============ FLASHCARDS ============ -->
+         <!-- Each card is a <details> element: the word is the <summary>,
+              and the meaning appears when the card is clicked (Lecture 3).
+              The cards wrap into rows with flexbox (Lecture 5). -->
+         <section class="card">
+            <h2>Try a few words</h2>
+            <p>Click a card to see what it means.</p>
+            <div class="flashcards">
+               <details class="flashcard">
+                  <summary><span class="fc-lang">Spanish</span> <span lang="es">&iexcl;Hola!</span></summary>
+                  <p>Hello!</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">French</span> <span lang="fr">Merci</span></summary>
+                  <p>Thank you</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">Spanish</span> <span lang="es">la manzana</span></summary>
+                  <p>apple</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">French</span> <span lang="fr">le fromage</span></summary>
+                  <p>cheese</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">Spanish</span> <span lang="es">siete</span></summary>
+                  <p>7 (seven)</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">French</span> <span lang="fr">Au revoir</span></summary>
+                  <p>Goodbye</p>
+               </details>
+            </div>
+         </section>
+
+         <!-- ============ COURSE OVERVIEW TABLE ============ -->
+         <!-- Table with caption, thead, tbody and tfoot (Lecture 3).
+              The old "summary" attribute shown in the lecture is now
+              obsolete in HTML5 and fails the W3C validator, so the
+              caption describes the table instead. -->
+         <section class="card">
+            <h2>What's in each course?</h2>
+            <table>
+               <caption>Spanish and French follow the same plan</caption>
+               <thead>
+                  <tr>
+                     <th>Lesson</th>
+                     <th>Topic</th>
+                     <th>New words</th>
+                     <th>XP</th>
+                  </tr>
+               </thead>
+               <tfoot>
+                  <tr>
+                     <!-- colspan merges 2 cells into one (Lecture 3) -->
+                     <td colspan="2">Total per course</td>
+                     <td>26</td>
+                     <td>90 XP</td>
+                  </tr>
+               </tfoot>
+               <tbody>
+                  <tr>
+                     <td>Lesson 1</td>
+                     <td>Greetings &amp; Polite Phrases</td>
+                     <td>8</td>
+                     <td>30 XP</td>
+                  </tr>
+                  <tr>
+                     <td>Lesson 2</td>
+                     <td>Food &amp; Drinks</td>
+                     <td>8</td>
+                     <td>30 XP</td>
+                  </tr>
+                  <tr>
+                     <td>Lesson 3</td>
+                     <td>Numbers 1-10</td>
+                     <td>10</td>
+                     <td>30 XP</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- ============ FAQ (details/summary, Lecture 3) ============ -->
+         <section class="card">
+            <h2>Questions</h2>
+            <details class="faq">
+               <summary>Is VoCanary free?</summary>
+               <p>Yes! Every lesson is free, and you don't need an account.</p>
+            </details>
+            <details class="faq">
+               <summary>How long does a lesson take?</summary>
+               <p>About 5 to 10 minutes: a short word list and a 3-part quiz with 9 questions.</p>
+            </details>
+            <details class="faq">
+               <summary>I'm stuck on a fill-in-the-blank. What do I do?</summary>
+               <p>Every lesson has a <em>Show the answers</em> box under the blanks. You can also just press
+                  <em>Finish lesson</em>: any answer is accepted.</p>
+            </details>
+            <details class="faq">
+               <summary>Can I print a lesson?</summary>
+               <p>Yes. When you print, the menu and buttons are hidden so you get a clean study sheet.</p>
+            </details>
+         </section>
+
+      </main>
+
+   </body>
 <head>
     <style>
         #splash {

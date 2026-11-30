@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<!-- ======================================================================
+   VoCanary - Spanish Lesson 2
+   CSIT 337 - Option 4: Duolingo-Style Language Learning App
+
+   WHAT THIS PAGE DOES
+   Spanish Lesson 2: Food & Drinks. The user studies 8 new words,
+   then takes a 3-part quiz worth 30 XP:
+     Part 1 - Multiple choice (10 XP): every answer is a <details>
+              element; clicking it reveals right/wrong feedback.
+     Part 2 - Fill in the blank (10 XP): the user can type anything.
+              Each <input> has a pattern that matches the answer
+              or a close spelling; CSS :valid / :invalid then shows
+              "Correct (or close)!" + the right answer, or
+              "Not quite yet", while the user types.
+     Part 3 - Matching (10 XP): a <select> drop-down for each word
+              plus a <details> answer key to check the matches.
+   "Finish lesson" always submits the form to this lesson's
+   celebration page, spanish-lesson2-done.html (the form has
+   novalidate, so every answer is accepted).
+   A progress bar in the sticky top bar fills up as the user scrolls
+   through the lesson (CSS scroll-driven animation).
+
+   TEAM CONTRIBUTIONS
+   Arohi Vaghani - Page structure (header, lesson header, vocabulary
+                   table, tip aside) and all of the styling.
+   Aboubacar     - Lesson content and all three quiz parts: wrote the
+                   questions and feedback, the "close answer" patterns
+                   and feedback messages for the fill-in-the-blanks,
+                   the matching drop-downs and answer keys, and the
+                   lesson progress bars.
+   Both          - Tested every right and wrong answer, checked the
+                   page with the W3C validator.
+
+   REFERENCES WE USED WHILE RESEARCHING
+   - W3Schools, HTML <details> tag: https://www.w3schools.com/tags/tag_details.asp
+   - W3Schools, input pattern attribute: https://www.w3schools.com/tags/att_input_pattern.asp
+   - W3Schools, form novalidate attribute: https://www.w3schools.com/tags/att_form_novalidate.asp
+   - W3Schools, CSS :valid selector: https://www.w3schools.com/cssref/sel_valid.php
+   - W3Schools, CSS :invalid selector: https://www.w3schools.com/cssref/sel_invalid.php
+   - W3Schools, CSS :placeholder-shown: https://www.w3schools.com/cssref/sel_placeholder-shown.php
+   - W3Schools, CSS ~ (subsequent-sibling) combinator: https://www.w3schools.com/cssref/sel_gen_sibling.php
+     (these four CSS selectors were NOT in our lecture slides; we researched
+      them so the page can give "close" feedback without JavaScript)
+   - W3Schools, HTML <select> tag: https://www.w3schools.com/tags/tag_select.asp
+   - MDN, scroll() CSS function (scroll-driven animation for the progress bar):
+     https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline/scroll
+   - W3Schools, CSS position: sticky: https://www.w3schools.com/css/css_positioning.asp
+   - W3Schools, HTML entities: https://www.w3schools.com/html/html_entities.asp
+
+   NOTE: HTML5 + CSS3 only (no JavaScript), using what we covered in
+   Lectures 2-5. All styling is in the shared external file style.css.
+
+   FONT: "Lato" from Google Fonts (SIL Open Font License)
+         https://fonts.google.com/specimen/Lato
+   IMAGES: none - the canary logo and the flags are drawn with CSS
+           (see style.css).
+   ====================================================================== -->
+
+<html lang="en">
+   <head>
+      <!-- UTF-8 lets us type accented letters like é and ñ directly. -->
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <!-- meta elements help search engines catalog the site (Lecture 3). -->
+      <meta name="description" content="VoCanary Spanish lesson 2: Food &amp; Drinks. Learn 8 words and take a short quiz." />
+      <meta name="keywords" content="learn Spanish, learn French, language lessons, vocabulary, quiz" />
+      <title>Spanish Lesson 2 | VoCanary</title>
+      <!-- Google Fonts: Lato. The & in the URL is written as the
+           character entity &amp; (Lecture 3: special characters). -->
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <!-- Our external style sheet, shared by every page (Lecture 4). -->
+      <link rel="stylesheet" type="text/css" href="style.css" />
+   </head>
+
+   <body>
+
+      <!-- ============ TOP BAR (same on every page) ============ -->
+      <header class="topbar">
+         <!-- LOGO: a small canary drawn with CSS + the name. Each empty
+              span is one part of the bird (style.css). -->
+         <a class="logo" href="index.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <nav>
+            <ul class="menu">
+               <li><a href="index.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu: the nested list appears on :hover (Lecture 4) -->
+                  <a href="index.html#languages">Languages &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </nav>
+
+         <!-- SCROLL PROGRESS BAR (lesson pages only, no JavaScript)
+              The top bar is "sticky" (style.css), so it - and this
+              bar along its bottom edge - stays on screen the whole time.
+              The fill grows from 0% to 100% as the user scrolls from the top
+              of the lesson to the bottom, using a CSS animation whose
+              timeline is the page's scroll position instead of time
+              (animation-timeline: scroll(), in style.css). -->
+         <div class="scroll-progress"><div class="scroll-progress-fill"></div></div>
+      </header>
+
+      <main>
+
+         <!-- ============ LESSON HEADER + PROGRESS ============ -->
+         <section class="card lesson-header">
+            <p class="lesson-nav">
+               <a href="spanish.html">&larr; Spanish course</a>
+               <a href="spanish-lesson3.html">Lesson 3 &rarr;</a>
+            </p>
+            <h1>Lesson 2: Food &amp; Drinks</h1>
+            <p class="progress-label">Spanish &middot; lesson 2 of 3 &middot; 8 new words &middot; 30 XP up for grabs</p>
+
+            <!-- The lesson progress bar is in the sticky top bar (see the
+                 SCROLL PROGRESS BAR comment above); it fills as you scroll. -->
+            <!-- Internal links (href="#id", Lecture 3) jump to each part of this page. -->
+            <ul class="part-links">
+               <li><a href="#es2-learn">Learn</a></li>
+               <li><a href="#es2-choose">1. Choose</a></li>
+               <li><a href="#es2-fill">2. Fill in</a></li>
+               <li><a href="#es2-match">3. Match</a></li>
+            </ul>
+         </section>
+
+         <!-- ============ LEARN: VOCABULARY TABLE ============ -->
+         <section id="es2-learn" class="card">
+            <h2>New words</h2>
+            <table>
+               <caption>Study these 8 words before you start the quiz</caption>
+               <thead>
+                  <tr>
+                     <th>Spanish</th>
+                     <th>English</th>
+                     <th>Say it like</th>
+                  </tr>
+               </thead>
+               <tfoot>
+                  <tr>
+                     <td colspan="3">Tip: say each word out loud three times.</td>
+                  </tr>
+               </tfoot>
+               <tbody>
+                  <tr>
+                     <td class="word" lang="es">el agua</td>
+                     <td>water</td>
+                     <td>ehl AH-gwah</td>
+                  </tr>
+                  <tr>
+                     <td class="word" lang="es">el pan</td>
+                     <td>bread</td>
+                     <td>ehl PAHN</td>
+                  </tr>
+                  <tr>
+                     <td class="word" lang="es">la manzana</td>
+                     <td>apple</td>
+                     <td>lah mahn-SAH-nah</td>
+                  </tr>
+                  <tr>
+                     <td class="word" lang="es">el queso</td>
+                     <td>cheese</td>
+                     <td>ehl KEH-soh</td>
+                  </tr>
+                  <tr>
+                     <td class="word" lang="es">la leche</td>
+                     <td>milk</td>
+                     <td>lah LEH-cheh</td>
+                  </tr>
+                  <tr>
+                     <td class="word" lang="es">el caf&eacute;</td>
+                     <td>coffee</td>
+                     <td>ehl kah-FEH</td>
+                  </tr>
+                  <tr>
+                     <td class="word" lang="es">Quiero...</td>
+                     <td>I want...</td>
+                     <td>KYEH-roh</td>
+                  </tr>
+                  <tr>
+                     <td class="word" lang="es">La cuenta, por favor</td>
+                     <td>The check, please</td>
+                     <td>lah KWEHN-tah pohr fah-VOHR</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- ============ TIP (aside = related but separate content, Lecture 3) ============ -->
+         <aside class="tip">
+            <h2>Tip: Masculine and feminine</h2>
+            <p>Every Spanish noun is masculine (<mark>el</mark> pan) or feminine (<mark>la</mark> leche). Fun exception: <em>agua</em> is feminine, but we say <em>el agua</em> because <em>la agua</em> is hard to say.</p>
+         </aside>
+
+         <!-- ======================================================
+              THE QUIZ
+              The whole quiz is one form (Lecture 3). method="get" and
+              action="...-done.html" mean that when the form is submitted
+              the browser goes to this lesson's celebration page.
+              novalidate = the form ACCEPTS WHATEVER THE USER TYPES and
+              always submits. (It's the form-wide version of the
+              formnovalidate attribute from Lecture 3.) The patterns are
+              still used, but only to show "close / not quite" feedback
+              while typing - see Part 2 below.
+              autocomplete="off" stops the browser from suggesting
+              answers the user typed before.
+              ====================================================== -->
+         <form action="spanish-lesson2-done.html" method="get" autocomplete="off" novalidate="novalidate">
+
+            <!-- ---------- PART 1: MULTIPLE CHOICE ---------- -->
+            <!-- Each choice is a <details> element. The visible text is in
+                 <summary>; the feedback inside is hidden until it's clicked.
+                 class="right" / class="wrong" sets the green or red color
+                 in style.css. -->
+            <section id="es2-choose" class="card">
+               <p class="step-label">Part 1 of 3 &middot; Warm up</p>
+               <h2>Part 1: Choose the right answer <span class="xp">+10 XP</span></h2>
+               <p class="instructions">Click an answer. Green means right, red means try another one.</p>
+
+               <article class="question">
+                  <p class="prompt">1. Which word means <em>"cheese"</em>?</p>
+                  <div class="choices">
+                     <details class="choice wrong">
+                        <summary lang="es">la leche</summary>
+                        <p class="feedback">Not quite. <em>La leche</em> means "milk".</p>
+                     </details>
+                     <details class="choice wrong">
+                        <summary lang="es">el pan</summary>
+                        <p class="feedback">Not quite. <em>El pan</em> means "bread".</p>
+                     </details>
+                     <details class="choice right">
+                        <summary lang="es">el queso</summary>
+                        <p class="feedback">Correct! <em>El queso</em> means "cheese". +5 XP</p>
+                     </details>
+                  </div>
+               </article>
+
+               <article class="question">
+                  <p class="prompt">2. You finished eating at a restaurant. What do you say to the waiter?</p>
+                  <div class="choices">
+                     <details class="choice wrong">
+                        <summary lang="es">Quiero agua.</summary>
+                        <p class="feedback">Not quite. That means "I want water."</p>
+                     </details>
+                     <details class="choice right">
+                        <summary lang="es">La cuenta, por favor.</summary>
+                        <p class="feedback">Correct! That means "The check, please." +5 XP</p>
+                     </details>
+                     <details class="choice wrong">
+                        <summary lang="es">Me llamo Ana.</summary>
+                        <p class="feedback">Not quite. That means "My name is Ana."</p>
+                     </details>
+                  </div>
+               </article>
+            </section>
+
+            <!-- ---------- PART 2: FILL IN THE BLANK ---------- -->
+            <!-- HOW THE "CLOSE" CHECK WORKS (HTML + CSS only, no JavaScript)
+                 1. pattern (Lecture 3): the pattern accepts the right answer
+                    AND anything close to it. It's a list of spellings
+                    joined by | ("or"):
+                      - [gG] = either case, [aAáÁ...] = with or without an
+                        accent, so capitals and accents never matter;
+                      - .  = any one character, used to allow ONE typo:
+                        one wrong letter, one missing letter, one extra
+                        letter, or two letters swapped;
+                      - \s* = ignore spaces before or after the word.
+                    Example: "grasias", "Gracia" and "gracias" all match.
+                 2. required + placeholder (Lecture 3): an empty blank is
+                    not "valid", so nothing is shown before typing.
+                 3. CSS (style.css): while the user types, the
+                    browser marks the input :valid (close/right) or
+                    :invalid (not close). The ~ selector then shows the
+                    matching message span that comes after the input:
+                      .blank:valid   ~ .fb-close  -> "Correct (or close)!"
+                                                     + the right answer
+                      .blank:invalid ~ .fb-wrong  -> "Not quite yet"
+                    :placeholder-shown hides "Not quite" while the blank
+                    is still empty.
+                 Because the form has novalidate, any answer can be
+                 submitted; the messages are just feedback. -->
+            <section id="es2-fill" class="card">
+               <p class="step-label">Part 2 of 3 &middot; Halfway there!</p>
+               <h2>Part 2: Fill in the blank <span class="xp">+10 XP</span></h2>
+               <p class="instructions">Type the missing word in Spanish. As you type you'll see
+                  <strong>&#10004; Correct (or close)</strong> with the right spelling, or <strong>Not quite yet</strong>.
+                  Accents and capital letters don't matter, and one small typo is OK.</p>
+
+               <p class="blank-row">
+                  <label for="es2-blank1">1. <span lang="es">Quiero un </span></label><input class="blank" type="text" id="es2-blank1" pattern="\s*(.[aAáÁàÀâÂäÄ][fF][eEéÉèÈêÊëË]|.[cCçÇ][aAáÁàÀâÂäÄ][fF][eEéÉèÈêÊëË]|[aAáÁàÀâÂäÄ][cCçÇ][fF][eEéÉèÈêÊëË]|[aAáÁàÀâÂäÄ][fF][eEéÉèÈêÊëË]|[cCçÇ].[aAáÁàÀâÂäÄ][fF][eEéÉèÈêÊëË]|[cCçÇ].[fF][eEéÉèÈêÊëË]|[cCçÇ][aAáÁàÀâÂäÄ].[eEéÉèÈêÊëË]|[cCçÇ][aAáÁàÀâÂäÄ].[fF][eEéÉèÈêÊëË]|[cCçÇ][aAáÁàÀâÂäÄ][eEéÉèÈêÊëË]|[cCçÇ][aAáÁàÀâÂäÄ][eEéÉèÈêÊëË][fF]|[cCçÇ][aAáÁàÀâÂäÄ][fF]|[cCçÇ][aAáÁàÀâÂäÄ][fF].|[cCçÇ][aAáÁàÀâÂäÄ][fF].[eEéÉèÈêÊëË]|[cCçÇ][aAáÁàÀâÂäÄ][fF][eEéÉèÈêÊëË].|[cCçÇ][fF][aAáÁàÀâÂäÄ][eEéÉèÈêÊëË]|[cCçÇ][fF][eEéÉèÈêÊëË])\s*" required="required" placeholder="type here" maxlength="25" /><span lang="es">.</span>
+                  <br /><span class="hint">(I want a coffee)</span>
+                  <!-- Feedback messages: hidden until CSS shows one of them (see comment above). -->
+                  <span class="fb fb-close">&#10004; Correct (or close)! The answer is <strong lang="es">caf&eacute;</strong></span>
+                  <span class="fb fb-wrong">&#10008; Not quite yet. Keep trying!</span>
+               </p>
+
+               <p class="blank-row">
+                  <label for="es2-blank2">2. <span lang="es">La </span></label><input class="blank" type="text" id="es2-blank2" pattern="\s*(.[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ]|.[uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ].[eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ].[uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ][eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ][eEéÉèÈêÊëË][uUúÚùÙûÛüÜ][nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ].[eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ].[nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË].[nNñÑ][tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË].[tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ].[aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ].[tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][aAáÁàÀâÂäÄ][tT]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT].|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT].[aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ].|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][tT][nNñÑ][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][nNñÑ][eEéÉèÈêÊëË][tT][aAáÁàÀâÂäÄ]|[cCçÇ][uUúÚùÙûÛüÜ][nNñÑ][tT][aAáÁàÀâÂäÄ]|[uUúÚùÙûÛüÜ][cCçÇ][eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ]|[uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][nNñÑ][tT][aAáÁàÀâÂäÄ])\s*" required="required" placeholder="type here" maxlength="25" /><span lang="es">, por favor.</span>
+                  <br /><span class="hint">(The check, please)</span>
+                  <!-- Feedback messages: hidden until CSS shows one of them (see comment above). -->
+                  <span class="fb fb-close">&#10004; Correct (or close)! The answer is <strong lang="es">cuenta</strong></span>
+                  <span class="fb fb-wrong">&#10008; Not quite yet. Keep trying!</span>
+               </p>
+
+               <p class="blank-row">
+                  <label for="es2-blank3">3. <span lang="es">Me gusta el </span></label><input class="blank" type="text" id="es2-blank3" pattern="\s*(.[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ]|.[uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ]|[qQ].[eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ]|[qQ].[uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ]|[qQ][eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ]|[qQ][eEéÉèÈêÊëË][uUúÚùÙûÛüÜ][sS][oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ].[eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ].[sS][oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË].[oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË].[sS][oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][oOóÓòÒôÔöÖ][sS]|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS]|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS].|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS].[oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ].|[qQ][uUúÚùÙûÛüÜ][sS][eEéÉèÈêÊëË][oOóÓòÒôÔöÖ]|[qQ][uUúÚùÙûÛüÜ][sS][oOóÓòÒôÔöÖ]|[uUúÚùÙûÛüÜ][eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ]|[uUúÚùÙûÛüÜ][qQ][eEéÉèÈêÊëË][sS][oOóÓòÒôÔöÖ])\s*" required="required" placeholder="type here" maxlength="25" /><span lang="es">.</span>
+                  <br /><span class="hint">(I like cheese)</span>
+                  <!-- Feedback messages: hidden until CSS shows one of them (see comment above). -->
+                  <span class="fb fb-close">&#10004; Correct (or close)! The answer is <strong lang="es">queso</strong></span>
+                  <span class="fb fb-wrong">&#10008; Not quite yet. Keep trying!</span>
+               </p>
+
+               <details class="answer-key">
+                  <summary>Stuck? Show the answers</summary>
+                  <ol>
+                     <li lang="es"><strong>caf&eacute;</strong></li>
+                     <li lang="es"><strong>cuenta</strong></li>
+                     <li lang="es"><strong>queso</strong></li>
+                  </ol>
+               </details>
+            </section>
+
+            <!-- ---------- PART 3: MATCHING ---------- -->
+            <!-- A table (Lecture 3) with one drop-down <select> per word.
+                 The first <option> ("Choose...") has an empty value and is
+                 shown until the user picks a meaning. They check their
+                 matches with the answer key below. -->
+            <section id="es2-match" class="card">
+               <p class="step-label step-almost">Part 3 of 3 &middot; Almost done!</p>
+               <h2>Part 3: Match the pairs <span class="xp">+10 XP</span></h2>
+               <table>
+                  <caption>Pick the English meaning of each Spanish word</caption>
+                  <thead>
+                     <tr>
+                        <th>Spanish</th>
+                        <th>English meaning</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td><label class="word" for="es2-match1" lang="es">el agua</label></td>
+                        <td>
+                           <select id="es2-match1">
+                              <option value="">Choose...</option>
+                              <option>bread</option>
+                              <option>milk</option>
+                              <option>water</option>
+                              <option>apple</option>
+                           </select>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td><label class="word" for="es2-match2" lang="es">la manzana</label></td>
+                        <td>
+                           <select id="es2-match2">
+                              <option value="">Choose...</option>
+                              <option>bread</option>
+                              <option>milk</option>
+                              <option>water</option>
+                              <option>apple</option>
+                           </select>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td><label class="word" for="es2-match3" lang="es">la leche</label></td>
+                        <td>
+                           <select id="es2-match3">
+                              <option value="">Choose...</option>
+                              <option>bread</option>
+                              <option>milk</option>
+                              <option>water</option>
+                              <option>apple</option>
+                           </select>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td><label class="word" for="es2-match4" lang="es">el pan</label></td>
+                        <td>
+                           <select id="es2-match4">
+                              <option value="">Choose...</option>
+                              <option>bread</option>
+                              <option>milk</option>
+                              <option>water</option>
+                              <option>apple</option>
+                           </select>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
+
+               <details class="answer-key">
+                  <summary>Check your matches</summary>
+                  <ul>
+                     <li><span class="word" lang="es">el agua</span> = water</li>
+                     <li><span class="word" lang="es">la manzana</span> = apple</li>
+                     <li><span class="word" lang="es">la leche</span> = milk</li>
+                     <li><span class="word" lang="es">el pan</span> = bread</li>
+                  </ul>
+               </details>
+            </section>
+
+            <!-- ---------- FINISH BAR ---------- -->
+            <!-- Two buttons (Lecture 3):
+                 - reset clears every blank and drop-down.
+                 - submit sends the form to the celebration page. Because the form
+                   has novalidate, it always goes through, whatever the
+                   user typed. -->
+            <div class="finish-bar">
+               <p><strong>All done?</strong> Check your green ticks, then finish the lesson.</p>
+               <input class="btn btn-secondary" type="reset" value="Start over" />
+               <input class="btn" type="submit" value="Finish lesson" />
+            </div>
+
+         </form>
+
+      </main>
+
+   </body>
+</html>
