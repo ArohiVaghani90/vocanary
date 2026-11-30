@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<!-- ======================================================================
+   VoCanary - Spanish Lesson 2 Complete
+   CSIT 337 - Option 4: Duolingo-Style Language Learning App
+
+   WHAT THIS PAGE DOES
+   Celebration page for Spanish Lesson 2. The lesson's quiz form
+   submits here. It shows confetti, a check mark, a cheer in
+   Spanish, a full progress bar and the XP earned, then leads
+   into Lesson 3: a big "Next" button, and a meta refresh
+   that opens Lesson 3 automatically after 8 seconds.
+
+   TEAM CONTRIBUTIONS
+   Arohi Vaghani - Page layout, the confetti (@keyframes + nth-child),
+                   the check mark "pop" and the countdown bar.
+   Aboubacar     - Connected each lesson form to its celebration page,
+                   the meta refresh to the next lesson, and the stats.
+   Both          - Testing and debugging.
+
+   REFERENCES WE USED WHILE RESEARCHING
+   - W3Schools, CSS Animations: https://www.w3schools.com/css/css3_animations.asp
+   - W3Schools, HTML meta http-equiv attribute: https://www.w3schools.com/tags/att_meta_http_equiv.asp
+   - W3Schools, HTML form action attribute: https://www.w3schools.com/tags/att_form_action.asp
+
+   NOTE: HTML5 + CSS3 only (no JavaScript), using what we covered in
+   Lectures 2-5. All styling is in the shared external file style.css.
+
+   FONT: "Lato" from Google Fonts (SIL Open Font License)
+         https://fonts.google.com/specimen/Lato
+   IMAGES: none - the canary logo and the flags are drawn with CSS
+           (see style.css).
+   ====================================================================== -->
+
+<html lang="en">
+   <head>
+      <!-- UTF-8 lets us type accented letters like é and ñ directly. -->
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <!-- meta elements help search engines catalog the site (Lecture 3). -->
+      <meta name="description" content="You finished Spanish lesson 2 on VoCanary!" />
+      <meta name="keywords" content="learn Spanish, learn French, language lessons, vocabulary, quiz" />
+      <title>Spanish Lesson 2 Complete | VoCanary</title>
+      <!-- Google Fonts: Lato. The & in the URL is written as the
+           character entity &amp; (Lecture 3: special characters). -->
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <!-- Our external style sheet, shared by every page (Lecture 4). -->
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Lecture 3 covered meta elements. http-equiv="refresh" tells the
+           browser to open the next lesson by itself after 8 seconds,
+           so the celebration leads straight into the next lesson. -->
+      <meta http-equiv="refresh" content="8;url=spanish-lesson3.html" />
+   </head>
+
+   <body>
+
+      <!-- ============ TOP BAR (same on every page) ============ -->
+      <header class="topbar">
+         <!-- LOGO: a small canary drawn with CSS + the name. Each empty
+              span is one part of the bird (style.css). -->
+         <a class="logo" href="index.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <nav>
+            <ul class="menu">
+               <li><a href="index.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu: the nested list appears on :hover (Lecture 4) -->
+                  <a href="index.html#languages">Languages &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </nav>
+      </header>
+
+      <main>
+
+         <section class="card celebrate">
+
+            <!-- 12 empty spans = 12 pieces of confetti. Their position,
+                 color and delay are set with :nth-child() in style.css. -->
+            <div class="confetti">
+               <span></span><span></span><span></span><span></span><span></span><span></span>
+               <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- &#10004; = check mark, &#127942; = trophy (numeric character
+                 references, Lecture 3). It "pops" in with @keyframes. -->
+            <p class="check">&#10004;</p>
+            <p class="cheer" lang="es">&iexcl;Excelente!</p>
+            <h1>Lesson 2 complete!</h1>
+            <p>You just learned 8 new Spanish words. Keep going while they're fresh!</p>
+
+            <!-- Full (100%) progress bar; class="done" makes it green. -->
+            <div class="progress done">
+               <p class="progress-text"><span>Spanish lesson 2 of 3</span> <strong>100%</strong></p>
+               <div class="progress-track"><div class="progress-fill fill-100"></div></div>
+            </div>
+
+            <div class="stats">
+               <div class="stat"><strong>XP earned</strong><span>+30</span></div>
+               <div class="stat"><strong>Lesson</strong><span>2 / 3</span></div>
+               <div class="stat"><strong>New words</strong><span>8</span></div>
+            </div>
+
+            <!-- Countdown bar: fills in 8 seconds (same time as the meta
+                 refresh above) using a normal time-based @keyframes animation. -->
+            <p class="countdown-text">Next lesson starts in a few seconds...</p>
+            <div class="countdown-track"><div class="countdown-fill"></div></div>
+
+            <p><a class="btn btn-big" href="spanish-lesson3.html">Next: Lesson 3 - Numbers 1-10 &rarr;</a></p>
+            <p><a href="spanish.html">See all Spanish lessons</a> &middot; <a href="index.html">Home</a></p>
+         </section>
+
+      </main>
+
+   </body>
+</html>

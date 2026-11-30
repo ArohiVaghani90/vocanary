@@ -1,49 +1,243 @@
 <!DOCTYPE html>
+
+<!-- ======================================================================
+   VoCanary - Spanish Course
+   CSIT 337 - Option 4: Duolingo-Style Language Learning App
+
+   WHAT THIS PAGE DOES
+   The Spanish course page. It shows the list of lessons (with
+   Start buttons), facts about the Spanish language, a culture
+   corner, a phrasebook of every word in the course, and
+   pronunciation tips.
+
+   TEAM CONTRIBUTIONS
+   Arohi Vaghani - HTML structure and styling: the course header with
+                   the CSS flag, the lesson list (flexbox rows), the
+                   culture cards and the phrasebook (column-count).
+   Aboubacar     - Researched and wrote the language facts, culture
+                   corner, phrasebook list and pronunciation tips.
+   Both          - Testing and debugging.
+
+   SOURCES FOR THE LANGUAGE FACTS
+   - Instituto Cervantes, "Spanish: a language to the world" (2025):
+     https://observatoriodelespanol.cervantes.org/
+   - Statista, native Spanish speakers by country (2025, data from
+     Instituto Cervantes)
+
+   REFERENCES WE USED WHILE RESEARCHING
+   - W3Schools, CSS Multiple Columns: https://www.w3schools.com/css/css3_multiple_columns.asp
+   - W3Schools, CSS Flexbox: https://www.w3schools.com/css/css3_flexbox.asp
+
+   NOTE: HTML5 + CSS3 only (no JavaScript), using what we covered in
+   Lectures 2-5. All styling is in the shared external file style.css.
+
+   FONT: "Lato" from Google Fonts (SIL Open Font License)
+         https://fonts.google.com/specimen/Lato
+   IMAGES: none - the canary logo and the flags are drawn with CSS
+           (see style.css).
+   ====================================================================== -->
+
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language Learning Lesson</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+   <head>
+      <!-- UTF-8 lets us type accented letters like é and ñ directly. -->
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <!-- meta elements help search engines catalog the site (Lecture 3). -->
+      <meta name="description" content="Learn beginner Spanish with VoCanary: greetings, food and numbers." />
+      <meta name="keywords" content="learn Spanish, learn French, language lessons, vocabulary, quiz" />
+      <title>Spanish Course | VoCanary</title>
+      <!-- Google Fonts: Lato. The & in the URL is written as the
+           character entity &amp; (Lecture 3: special characters). -->
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <!-- Our external style sheet, shared by every page (Lecture 4). -->
+      <link rel="stylesheet" type="text/css" href="style.css" />
+   </head>
 
-    <!-- Header Section -->
-    <a href="index.html">Return Home</a>
-    <header>
-        <h1 lang="es">¡Hola! - Spanish Lesson 1</h1>
-        <p>Welcome to your daily vocabulary and phrase practice.</p>
-    </header>
+   <body>
 
-    <!-- Vocabulary Section -->
-    <section>
-        <h2>Core Vocabulary</h2>
-        <ul>
-            <li lang="es"><strong>Buenos días</strong> — Good morning</li>
-            <li lang="es"><strong>Por favor</strong> — Please</li>
-            <li lang="es"><strong>Gracias</strong> — Thank you</li>
-        </ul>
-    </section>
+      <!-- ============ TOP BAR (same on every page) ============ -->
+      <header class="topbar">
+         <!-- LOGO: a small canary drawn with CSS + the name. Each empty
+              span is one part of the bird (style.css). -->
+         <a class="logo" href="index.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <nav>
+            <ul class="menu">
+               <li><a href="index.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu: the nested list appears on :hover (Lecture 4) -->
+                  <a href="index.html#languages">Languages &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+            </ul>
+         </nav>
+      </header>
 
-    <!-- Interactive / Practice Section -->
-    <section>
-        <h2>Quick Practice</h2>
-        <p>Translate the following phrase into Spanish:</p>
-        <p><em>"Good morning"</em></p>
-        <form>
-            <input type="text" placeholder="Type your answer here..." required>
-            <button type="submit">Check Answer</button>
-        </form>
-    </section>
+      <main>
 
-    <!-- Audio / Media Section -->
-    <section>
-        <h2>Listening Exercise</h2>
-        <audio controls>
-            <source src="audio-sample.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-        </section>
-    </section>
+         <!-- ============ COURSE HEADER ============ -->
+         <section class="card course-header">
+            <div class="flag flag-es"></div>
+            <div>
+               <h1>Spanish <span lang="es">(Espa&ntilde;ol)</span></h1>
+               <p>3 lessons &middot; 26 words &middot; 90 XP</p>
+            </div>
+         </section>
 
-</body>
+         <!-- ============ LESSON LIST ============ -->
+         <!-- An ordered list, because lessons are done in order. Each row
+              is a flex container (style.css): number circle,
+              title, then a Start button pushed to the right. -->
+         <section class="card">
+            <h2>Lessons</h2>
+            <ol class="lesson-list">
+               <li class="lesson-row">
+                  <span class="num">1</span>
+                  <div class="info">
+                     <h3>Greetings &amp; Polite Phrases</h3>
+                     <p>8 words &middot; 30 XP</p>
+                  </div>
+                  <a class="btn" href="spanish-lesson1.html">Start</a>
+               </li>
+               <li class="lesson-row">
+                  <span class="num">2</span>
+                  <div class="info">
+                     <h3>Food &amp; Drinks</h3>
+                     <p>8 words &middot; 30 XP</p>
+                  </div>
+                  <a class="btn" href="spanish-lesson2.html">Start</a>
+               </li>
+               <li class="lesson-row">
+                  <span class="num">3</span>
+                  <div class="info">
+                     <h3>Numbers 1-10</h3>
+                     <p>10 words &middot; 30 XP</p>
+                  </div>
+                  <a class="btn" href="spanish-lesson3.html">Start</a>
+               </li>
+               <li class="lesson-row locked">
+                  <!-- Not a link yet: the "coming soon" lesson. -->
+                  <span class="num">4</span>
+                  <div class="info">
+                     <h3>Colors</h3>
+                     <p>Coming soon</p>
+                  </div>
+               </li>
+            </ol>
+         </section>
+
+         <!-- ============ ABOUT THE LANGUAGE (table, Lecture 3) ============ -->
+         <section class="card">
+            <h2>About Spanish</h2>
+            <table class="facts">
+               <caption>Spanish around the world</caption>
+               <tfoot>
+                  <tr>
+                     <td colspan="2">Source: Instituto Cervantes, <em>El espa&ntilde;ol en el mundo</em> 2025</td>
+                  </tr>
+               </tfoot>
+               <tbody>
+                  <tr>
+                     <th>Speakers worldwide</th>
+                     <td>About 635 million (including learners)</td>
+                  </tr>
+                  <tr>
+                     <th>Native speakers</th>
+                     <td>About 519 million, the 2nd most spoken first language in the world</td>
+                  </tr>
+                  <tr>
+                     <th>Official language in</th>
+                     <td>20 countries plus Puerto Rico</td>
+                  </tr>
+                  <tr>
+                     <th>Most native speakers</th>
+                     <td>Mexico (more than 138 million)</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- ============ CULTURE CORNER ============ -->
+         <!-- Each fact is an <article> (Lecture 3: self-contained content).
+              The three articles sit side by side with flexbox. -->
+         <section class="card">
+            <h2>Culture corner</h2>
+            <div class="culture">
+               <article class="culture-item">
+                  <h3 lang="es">La Tomatina</h3>
+                  <p>Every year on the last Wednesday of August, the town of Bu&ntilde;ol, Spain, holds a giant tomato fight in the streets.</p>
+               </article>
+               <article class="culture-item">
+                  <h3 lang="es">D&iacute;a de los Muertos</h3>
+                  <p>On November 1 and 2, families in Mexico honor loved ones who have died with colorful altars called <em>ofrendas</em>, flowers and food.</p>
+               </article>
+               <article class="culture-item">
+                  <h3 lang="es">Tapas</h3>
+                  <p>In Spain, friends often share <em>tapas</em>: small plates of food like olives, cheese or potatoes, eaten with a drink.</p>
+               </article>
+            </div>
+         </section>
+
+         <!-- ============ PHRASEBOOK (multicolumn layout, Lecture 5) ============ -->
+         <section class="card">
+            <h2>Phrasebook</h2>
+            <p>All 26 words in this course in one place.</p>
+            <ul class="phrasebook">
+               <li><span class="word" lang="es">Hola</span> - Hello</li>
+               <li><span class="word" lang="es">Buenos d&iacute;as</span> - Good morning</li>
+               <li><span class="word" lang="es">Buenas noches</span> - Good evening / Good night</li>
+               <li><span class="word" lang="es">Adi&oacute;s</span> - Goodbye</li>
+               <li><span class="word" lang="es">Por favor</span> - Please</li>
+               <li><span class="word" lang="es">Gracias</span> - Thank you</li>
+               <li><span class="word" lang="es">&iquest;C&oacute;mo est&aacute;s?</span> - How are you?</li>
+               <li><span class="word" lang="es">Me llamo...</span> - My name is...</li>
+               <li><span class="word" lang="es">el agua</span> - water</li>
+               <li><span class="word" lang="es">el pan</span> - bread</li>
+               <li><span class="word" lang="es">la manzana</span> - apple</li>
+               <li><span class="word" lang="es">el queso</span> - cheese</li>
+               <li><span class="word" lang="es">la leche</span> - milk</li>
+               <li><span class="word" lang="es">el caf&eacute;</span> - coffee</li>
+               <li><span class="word" lang="es">Quiero...</span> - I want...</li>
+               <li><span class="word" lang="es">La cuenta, por favor</span> - The check, please</li>
+               <li><span class="word" lang="es">uno</span> - 1 (one)</li>
+               <li><span class="word" lang="es">dos</span> - 2 (two)</li>
+               <li><span class="word" lang="es">tres</span> - 3 (three)</li>
+               <li><span class="word" lang="es">cuatro</span> - 4 (four)</li>
+               <li><span class="word" lang="es">cinco</span> - 5 (five)</li>
+               <li><span class="word" lang="es">seis</span> - 6 (six)</li>
+               <li><span class="word" lang="es">siete</span> - 7 (seven)</li>
+               <li><span class="word" lang="es">ocho</span> - 8 (eight)</li>
+               <li><span class="word" lang="es">nueve</span> - 9 (nine)</li>
+               <li><span class="word" lang="es">diez</span> - 10 (ten)</li>
+            </ul>
+         </section>
+
+         <!-- ============ PRONUNCIATION TIPS (details/summary, Lecture 3) ============ -->
+         <section class="card">
+            <h2>Pronunciation tips</h2>
+            <details class="answer-key">
+               <summary>Click to see 5 sounds to know in Spanish</summary>
+               <ul>
+                  <li><strong>h</strong> is always silent: <em>hola</em> sounds like "OH-lah".</li>
+                  <li><strong>ll</strong> sounds like the English "y": <em>me llamo</em> = "meh YAH-moh".</li>
+                  <li><strong>&ntilde;</strong> sounds like the "ny" in "canyon": <em>espa&ntilde;ol</em>.</li>
+                  <li><strong>j</strong> is a strong, breathy "h" sound, like in <em>naranja</em>.</li>
+                  <li><strong>v</strong> sounds almost like a soft "b": <em>nueve</em> = "NWEH-beh".</li>
+               </ul>
+            </details>
+         </section>
+
+      </main>
+
+   </body>
 </html>
