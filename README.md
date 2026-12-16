@@ -108,5 +108,5 @@ None. The site uses plain HTML5, CSS3 and JavaScript.
 
 - Accounts are saved in the browser (localStorage), not on a server, so they only exist on the computer where they were created, and passwords are not encrypted. A real site would store accounts on a server.
 - Lesson scores are shared by everyone who uses the same browser.
-- The lesson vocabulary and quiz answers are written into the lesson pages, because each quiz needs a fixed answer key. The real-world information (translations, word of the day, countries, language summaries, search results) comes from the APIs.
+- The lesson vocabulary and quiz answers are hardcoded into the lesson pages. The real-world information (translations, word of the day, countries, language summaries, search results) comes from the APIs.
 - MyMemory has a free daily translation limit. If it is reached, the site shows a message instead of a translation.
