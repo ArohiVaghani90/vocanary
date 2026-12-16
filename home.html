@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<!-- Home (after logging in) -->
+
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <!-- Page info -->
+      <meta name="description" content="VoCanary is a free website for learning beginner Spanish and French with bite-sized lessons and quizzes." />
+      <meta name="keywords" content="learn Spanish, learn French, language lessons, vocabulary, quiz" />
+      <title>Learn Spanish and French | VoCanary</title>
+      <!-- Font: Lato (Google Fonts) -->
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <!-- Shared styles -->
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
+   </head>
+
+   <body>
+
+      <!-- Top bar -->
+      <header class="topbar">
+         <!-- Logo -->
+         <a class="logo" href="home.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <!-- Search bar -->
+         <form class="search-form" action="search.html" method="get">
+            <label class="hidden-label" for="top-search">Search</label>
+            <input class="search-input" type="search" id="top-search" name="q" placeholder="Search words..." required="required" />
+            <input class="btn btn-small" type="submit" value="Search" />
+         </form>
+         <nav>
+            <ul class="menu">
+               <li><a href="home.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu -->
+                  <a href="home.html#languages">Learn &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+               <li><a href="translate.html">Translate</a></li>
+               <li><a href="explore.html">Explore</a></li>
+               <li><a href="profile.html">Profile</a></li>
+               <li><a href="login.html">Log out</a></li>
+            </ul>
+         </nav>
+      </header>
+
+      <main>
+
+         <!-- Welcome -->
+
+         <section class="card welcome">
+            <h1>Welcome back, <span id="user-name">learner</span>!</h1>
+            <p class="instructions">Pick up where you left off, or try something new.</p>
+
+            <!-- Quick links -->
+            <ul class="quick-links">
+               <li><a href="#languages"><strong>Learn</strong> Lessons in Spanish &amp; French</a></li>
+               <li><a href="translate.html"><strong>Translate</strong> Any word or phrase</a></li>
+               <li><a href="explore.html"><strong>Explore</strong> Where the language is spoken</a></li>
+               <li><a href="profile.html"><strong>Profile</strong> XP, streak and hearts</a></li>
+            </ul>
+         </section>
+
+         <!-- Word of the day -->
+
+         <section class="card">
+            <h2>Word of the day</h2>
+            <div id="word-of-day">
+               <span class="skeleton-line"></span>
+               <span class="skeleton-line short"></span>
+            </div>
+         </section>
+
+         <!-- Hero -->
+         <section class="hero">
+
+            <!-- CSS canary -->
+            <div class="mascot">
+               <div class="beak"></div>
+               <div class="body"></div>
+               <div class="wing"></div>
+               <div class="eye"></div>
+               <div class="feet"></div>
+            </div>
+
+            <div class="hero-text">
+               <h1>Learn a new language, a little at a time.</h1>
+               <p>Bite-sized lessons in <strong>Spanish</strong> and <strong>French</strong>.
+                  Learn new words, answer quick questions, and earn XP as you go.</p>
+
+               <a class="btn" href="#languages">Get started</a>
+               <a class="btn btn-secondary" href="#how">How it works</a>
+            </div>
+         </section>
+
+         <!-- Stats -->
+         <ul class="site-stats">
+            <li><strong>2</strong> languages</li>
+            <li><strong>6</strong> lessons</li>
+            <li><strong>52</strong> words</li>
+            <li><strong>180</strong> XP to earn</li>
+         </ul>
+
+         <!-- Languages -->
+         <section id="languages" class="card">
+            <h2>Choose a language</h2>
+
+            <ul class="language-list">
+               <li class="language-card">
+                  <!-- CSS flag -->
+                  <div class="flag flag-es"></div>
+                  <h3>Spanish</h3>
+
+                  <p lang="es"><em>Espa&ntilde;ol</em></p>
+                  <p>Greetings, food and numbers. Plus culture from Spain and Latin America.</p>
+                  <a class="btn" href="spanish.html">Start Spanish</a>
+               </li>
+
+               <li class="language-card">
+                  <!-- CSS flag -->
+                  <div class="flag flag-fr"></div>
+                  <h3>French</h3>
+
+                  <p lang="fr"><em>Fran&ccedil;ais</em></p>
+                  <p>Greetings, food and numbers. Plus culture from France and beyond.</p>
+                  <a class="btn" href="french.html">Start French</a>
+               </li>
+            </ul>
+         </section>
+
+         <!-- How it works -->
+
+         <section id="how" class="card">
+            <h2>How it works</h2>
+            <ol class="steps">
+               <li><strong>1. Learn</strong> Study the new words in the vocabulary table at the top of each lesson.</li>
+               <li><strong>2. Practice</strong> Answer multiple-choice, fill-in-the-blank and matching questions.</li>
+               <li><strong>3. Finish</strong> Press Finish lesson to collect your XP and move on!</li>
+            </ol>
+
+            <details class="answer-key">
+               <summary>How are my answers checked?</summary>
+               <ul>
+                  <li><strong>Multiple choice:</strong> click an answer. It turns green if it's right or red if it's wrong.</li>
+                  <li><strong>Fill in the blank:</strong> as you type, you'll see a green tick if your answer is
+                     right or close (accents, capitals and one small typo are OK), and the correct spelling is shown.</li>
+                  <li><strong>Matching:</strong> choose a meaning for every word, then open the answer key to check your matches.</li>
+               </ul>
+            </details>
+         </section>
+
+         <!-- Flashcards -->
+
+         <section class="card">
+            <h2>Try a few words</h2>
+            <p>Click a card to see what it means.</p>
+            <div class="flashcards">
+               <details class="flashcard">
+                  <summary><span class="fc-lang">Spanish</span> <span lang="es">&iexcl;Hola!</span></summary>
+                  <p>Hello!</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">French</span> <span lang="fr">Merci</span></summary>
+                  <p>Thank you</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">Spanish</span> <span lang="es">la manzana</span></summary>
+                  <p>apple</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">French</span> <span lang="fr">le fromage</span></summary>
+                  <p>cheese</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">Spanish</span> <span lang="es">siete</span></summary>
+                  <p>7 (seven)</p>
+               </details>
+               <details class="flashcard">
+                  <summary><span class="fc-lang">French</span> <span lang="fr">Au revoir</span></summary>
+                  <p>Goodbye</p>
+               </details>
+            </div>
+         </section>
+
+         <!-- Course table -->
+
+         <section class="card">
+            <h2>What's in each course?</h2>
+            <table>
+               <caption>Spanish and French follow the same plan</caption>
+               <thead>
+                  <tr>
+                     <th>Lesson</th>
+                     <th>Topic</th>
+                     <th>New words</th>
+                     <th>XP</th>
+                  </tr>
+               </thead>
+               <tfoot>
+                  <tr>
+
+                     <td colspan="2">Total per course</td>
+                     <td>26</td>
+                     <td>90 XP</td>
+                  </tr>
+               </tfoot>
+               <tbody>
+                  <tr>
+                     <td>Lesson 1</td>
+                     <td>Greetings &amp; Polite Phrases</td>
+                     <td>8</td>
+                     <td>30 XP</td>
+                  </tr>
+                  <tr>
+                     <td>Lesson 2</td>
+                     <td>Food &amp; Drinks</td>
+                     <td>8</td>
+                     <td>30 XP</td>
+                  </tr>
+                  <tr>
+                     <td>Lesson 3</td>
+                     <td>Numbers 1-10</td>
+                     <td>10</td>
+                     <td>30 XP</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- FAQ -->
+         <section class="card">
+            <h2>Questions</h2>
+            <details class="faq">
+               <summary>Is VoCanary free?</summary>
+               <p>Yes! Every lesson is free, and you don't need an account.</p>
+            </details>
+            <details class="faq">
+               <summary>How long does a lesson take?</summary>
+               <p>About 5 to 10 minutes: a short word list and a 3-part quiz with 9 questions.</p>
+            </details>
+            <details class="faq">
+               <summary>I'm stuck on a fill-in-the-blank. What do I do?</summary>
+               <p>Every lesson has a <em>Show the answers</em> box under the blanks. You can also just press
+                  <em>Finish lesson</em>: any answer is accepted.</p>
+            </details>
+            <details class="faq">
+               <summary>Can I print a lesson?</summary>
+               <p>Yes. When you print, the menu and buttons are hidden so you get a clean study sheet.</p>
+            </details>
+         </section>
+      </main>
+  </body>
+</html>

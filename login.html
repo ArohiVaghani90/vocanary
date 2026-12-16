@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<!-- Log In -->
+
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Log in to VoCanary." />
+      <meta name="keywords" content="learn Spanish, learn French, translate, language lessons" />
+      <title>Log In | VoCanary</title>
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
+   </head>
+
+   <body>
+
+      <header class="topbar">
+         <!-- Top bar -->
+         <a class="logo" href="index.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <nav>
+            <ul class="menu">
+               <li><a href="login.html">Log in</a></li>
+               <li><a href="register.html">Sign up</a></li>
+            </ul>
+         </nav>
+      </header>
+
+      <main class="auth-page">
+         <section class="card auth-card">
+            <h1>Welcome back!</h1>
+            <p class="instructions">Log in to keep your streak going.</p>
+
+            <form id="login-form" action="home.html" method="get" autocomplete="off">
+
+               <p class="form-row">
+                  <label for="login-email">E-mail</label>
+                  <input class="field" type="email" id="login-email" required="required" autofocus="autofocus" placeholder="you@example.com" />
+               </p>
+
+               <p class="form-row">
+                  <label for="login-password">Password</label>
+                  <input class="field" type="password" id="login-password" required="required" placeholder="Your password" />
+               </p>
+
+               <p class="form-row">
+                  <label><input type="checkbox" id="login-remember" checked="checked" /> Remember me</label>
+               </p>
+
+               <!-- Error message -->
+               <p class="form-message" id="login-message"></p>
+
+               <input class="btn btn-full" type="submit" value="Log in" />
+            </form>
+
+            <p class="auth-switch">New to VoCanary? <a href="register.html">Create an account</a></p>
+         </section>
+      </main>
+
+   </body>
+</html>

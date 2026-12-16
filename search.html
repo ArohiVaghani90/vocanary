@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<!-- Search -->
+
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Search VoCanary for words, translations and countries." />
+      <meta name="keywords" content="learn Spanish, learn French, translate, language lessons" />
+      <title>Search | VoCanary</title>
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
+   </head>
+
+   <body>
+
+      <header class="topbar">
+         <!-- Logo -->
+         <a class="logo" href="home.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <!-- Search bar -->
+         <form class="search-form" action="search.html" method="get">
+            <label class="hidden-label" for="top-search">Search</label>
+            <input class="search-input" type="search" id="top-search" name="q" placeholder="Search words..." required="required" />
+            <input class="btn btn-small" type="submit" value="Search" />
+         </form>
+         <nav>
+            <ul class="menu">
+               <li><a href="home.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu -->
+                  <a href="home.html#languages">Learn &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+               <li><a href="translate.html">Translate</a></li>
+               <li><a href="explore.html">Explore</a></li>
+               <li><a href="profile.html">Profile</a></li>
+               <li><a href="login.html">Log out</a></li>
+            </ul>
+         </nav>
+      </header>
+
+      <main>
+         <section class="card">
+            <h1>Search</h1>
+            <form class="big-search" action="search.html" method="get">
+               <label class="hidden-label" for="search-input">Search for</label>
+
+               <input class="field" type="search" id="search-input" name="q" required="required" placeholder="Try: cheese, Mexico, Paris..." />
+               <input class="btn" type="submit" value="Search" />
+
+               <!-- Filter -->
+               <fieldset class="choice-row">
+                  <legend>Show</legend>
+                  <label><input type="radio" name="type" value="all" checked="checked" /> Everything</label>
+                  <label><input type="radio" name="type" value="words" /> Translations</label>
+                  <label><input type="radio" name="type" value="countries" /> Countries</label>
+               </fieldset>
+            </form>
+
+            <p class="instructions" id="search-status">Type something above to search.</p>
+         </section>
+
+         <div class="results">
+            <section class="card result-card">
+               <h2>Translations</h2>
+               <!-- MyMemory API -->
+               <div id="result-translation">
+                  <span class="skeleton-line"></span>
+                  <span class="skeleton-line"></span>
+               </div>
+            </section>
+
+            <section class="card result-card">
+               <h2>Countries</h2>
+               <!-- Wikidata API -->
+               <ul class="history-list" id="result-countries">
+                  <li><span class="skeleton-line"></span></li>
+                  <li><span class="skeleton-line"></span></li>
+               </ul>
+            </section>
+
+            <section class="card result-card">
+               <h2>From Wikipedia</h2>
+               <!-- Wikipedia API -->
+               <div id="result-wiki">
+                  <span class="skeleton-line"></span>
+                  <span class="skeleton-line"></span>
+                  <span class="skeleton-line"></span>
+               </div>
+            </section>
+         </div>
+      </main>
+
+   </body>
+</html>

@@ -1,65 +1,31 @@
 <!DOCTYPE html>
 
-<!-- ======================================================================
-   VoCanary - Spanish Course
-   CSIT 337 - Option 4: Duolingo-Style Language Learning App
-
-   WHAT THIS PAGE DOES
-   The Spanish course page. It shows the list of lessons (with
-   Start buttons), facts about the Spanish language, a culture
-   corner, a phrasebook of every word in the course, and
-   pronunciation tips.
-
-   TEAM CONTRIBUTIONS
-   Arohi Vaghani - HTML structure and styling: the course header with
-                   the CSS flag, the lesson list (flexbox rows), the
-                   culture cards and the phrasebook (column-count).
-   Aboubacar     - Researched and wrote the language facts, culture
-                   corner, phrasebook list and pronunciation tips.
-   Both          - Testing and debugging.
-
-   SOURCES FOR THE LANGUAGE FACTS
-   - Instituto Cervantes, "Spanish: a language to the world" (2025):
-     https://observatoriodelespanol.cervantes.org/
-   - Statista, native Spanish speakers by country (2025, data from
-     Instituto Cervantes)
-
-   REFERENCES WE USED WHILE RESEARCHING
-   - W3Schools, CSS Multiple Columns: https://www.w3schools.com/css/css3_multiple_columns.asp
-   - W3Schools, CSS Flexbox: https://www.w3schools.com/css/css3_flexbox.asp
-
-   NOTE: HTML5 + CSS3 only (no JavaScript), using what we covered in
-   Lectures 2-5. All styling is in the shared external file style.css.
-
-   FONT: "Lato" from Google Fonts (SIL Open Font License)
-         https://fonts.google.com/specimen/Lato
-   IMAGES: none - the canary logo and the flags are drawn with CSS
-           (see style.css).
-   ====================================================================== -->
+<!-- Spanish Course -->
 
 <html lang="en">
    <head>
-      <!-- UTF-8 lets us type accented letters like é and ñ directly. -->
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <!-- meta elements help search engines catalog the site (Lecture 3). -->
+      <!-- Page info -->
       <meta name="description" content="Learn beginner Spanish with VoCanary: greetings, food and numbers." />
       <meta name="keywords" content="learn Spanish, learn French, language lessons, vocabulary, quiz" />
       <title>Spanish Course | VoCanary</title>
-      <!-- Google Fonts: Lato. The & in the URL is written as the
-           character entity &amp; (Lecture 3: special characters). -->
+      <!-- Font: Lato (Google Fonts) -->
       <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
-      <!-- Our external style sheet, shared by every page (Lecture 4). -->
+      <!-- Shared styles -->
       <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
    </head>
 
    <body>
 
-      <!-- ============ TOP BAR (same on every page) ============ -->
+      <!-- Top bar -->
       <header class="topbar">
-         <!-- LOGO: a small canary drawn with CSS + the name. Each empty
-              span is one part of the bird (style.css). -->
-         <a class="logo" href="index.html">
+         <!-- Logo -->
+         <a class="logo" href="home.html">
             <span class="logo-bird">
                <span class="lb-beak"></span>
                <span class="lb-body"></span>
@@ -68,24 +34,34 @@
             </span>
             <span class="logo-text">Vo<span class="accent">Canary</span></span>
          </a>
+         <!-- Search bar -->
+         <form class="search-form" action="search.html" method="get">
+            <label class="hidden-label" for="top-search">Search</label>
+            <input class="search-input" type="search" id="top-search" name="q" placeholder="Search words..." required="required" />
+            <input class="btn btn-small" type="submit" value="Search" />
+         </form>
          <nav>
             <ul class="menu">
-               <li><a href="index.html">Home</a></li>
+               <li><a href="home.html">Home</a></li>
                <li class="dropdown">
-                  <!-- Drop-down menu: the nested list appears on :hover (Lecture 4) -->
-                  <a href="index.html#languages">Languages &#9662;</a>
+                  <!-- Drop-down menu -->
+                  <a href="home.html#languages">Learn &#9662;</a>
                   <ul class="submenu">
                      <li><a href="spanish.html">Spanish</a></li>
                      <li><a href="french.html">French</a></li>
                   </ul>
                </li>
+               <li><a href="translate.html">Translate</a></li>
+               <li><a href="explore.html">Explore</a></li>
+               <li><a href="profile.html">Profile</a></li>
+               <li><a href="login.html">Log out</a></li>
             </ul>
          </nav>
       </header>
 
       <main>
 
-         <!-- ============ COURSE HEADER ============ -->
+         <!-- Course header -->
          <section class="card course-header">
             <div class="flag flag-es"></div>
             <div>
@@ -94,10 +70,8 @@
             </div>
          </section>
 
-         <!-- ============ LESSON LIST ============ -->
-         <!-- An ordered list, because lessons are done in order. Each row
-              is a flex container (style.css): number circle,
-              title, then a Start button pushed to the right. -->
+         <!-- Lessons -->
+
          <section class="card">
             <h2>Lessons</h2>
             <ol class="lesson-list">
@@ -126,7 +100,7 @@
                   <a class="btn" href="spanish-lesson3.html">Start</a>
                </li>
                <li class="lesson-row locked">
-                  <!-- Not a link yet: the "coming soon" lesson. -->
+                  <!-- Coming soon -->
                   <span class="num">4</span>
                   <div class="info">
                      <h3>Colors</h3>
@@ -136,7 +110,7 @@
             </ol>
          </section>
 
-         <!-- ============ ABOUT THE LANGUAGE (table, Lecture 3) ============ -->
+         <!-- Language facts -->
          <section class="card">
             <h2>About Spanish</h2>
             <table class="facts">
@@ -167,9 +141,8 @@
             </table>
          </section>
 
-         <!-- ============ CULTURE CORNER ============ -->
-         <!-- Each fact is an <article> (Lecture 3: self-contained content).
-              The three articles sit side by side with flexbox. -->
+         <!-- Culture -->
+
          <section class="card">
             <h2>Culture corner</h2>
             <div class="culture">
@@ -188,7 +161,7 @@
             </div>
          </section>
 
-         <!-- ============ PHRASEBOOK (multicolumn layout, Lecture 5) ============ -->
+         <!-- Phrasebook -->
          <section class="card">
             <h2>Phrasebook</h2>
             <p>All 26 words in this course in one place.</p>
@@ -222,7 +195,7 @@
             </ul>
          </section>
 
-         <!-- ============ PRONUNCIATION TIPS (details/summary, Lecture 3) ============ -->
+         <!-- Pronunciation tips -->
          <section class="card">
             <h2>Pronunciation tips</h2>
             <details class="answer-key">

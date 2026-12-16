@@ -1,50 +1,3 @@
-/* ==========================================================================
-   VoCanary - style.css (one external style sheet for every page)
-   CSIT 337 - Option 4: Duolingo-Style Language Learning App
-
-   TEAM CONTRIBUTIONS
-   Arohi Vaghani - Wrote this style sheet: colors, font, page layout,
-                   top bar and drop-down menu, buttons, cards, tables,
-                   the CSS-drawn canary logo, mascot and flags, the
-                   course and celebration pages, and the media queries.
-   Aboubacar     - Styled the quiz parts he built: multiple-choice
-                   boxes, "close / not quite" feedback, fill-in blanks,
-                   matching drop-downs, answer keys and progress bars.
-   Both          - Tested in Chrome, Firefox and Safari and checked the
-                   file with the W3C CSS validator.
-
-   HOW IT WORKS
-   Every HTML page links to this file with <link rel="stylesheet">, so
-   the whole site shares one look. No JavaScript is used anywhere; all
-   interaction comes from HTML elements (forms, details/summary) and CSS
-   (:hover, [open], :valid, animations).
-
-   FONT (the only font on the site)
-   "Lato" by Lukasz Dziedzic - Google Fonts, SIL Open Font License 1.1
-   https://fonts.google.com/specimen/Lato
-   Loaded with a <link> in each page's <head>. Buttons and form fields
-   use "font-family: inherit" so they use Lato too.
-
-   IMAGES
-   None. The canary logo, mascot, flags and confetti are drawn with CSS.
-
-   REFERENCES WE USED WHILE RESEARCHING
-   - W3Schools, CSS Dropdowns: https://www.w3schools.com/css/css_dropdowns.asp
-   - W3Schools, CSS Gradients: https://www.w3schools.com/css/css3_gradients.asp
-   - W3Schools, CSS Animations: https://www.w3schools.com/css/css3_animations.asp
-   - W3Schools, CSS Flexbox: https://www.w3schools.com/css/css3_flexbox.asp
-   - W3Schools, CSS Positioning (sticky): https://www.w3schools.com/css/css_positioning.asp
-   - W3Schools, Multiple Columns: https://www.w3schools.com/css/css3_multiple_columns.asp
-   - W3Schools, Media Queries: https://www.w3schools.com/css/css_rwd_mediaqueries.asp
-   - W3Schools, :valid: https://www.w3schools.com/cssref/sel_valid.php
-   - W3Schools, :invalid: https://www.w3schools.com/cssref/sel_invalid.php
-   - W3Schools, :placeholder-shown: https://www.w3schools.com/cssref/sel_placeholder-shown.php
-   - W3Schools, ~ combinator: https://www.w3schools.com/cssref/sel_gen_sibling.php
-   - MDN, scroll() for scroll-driven animation:
-     https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline/scroll
-   ========================================================================== */
-
-/* ---------- 1. Page basics: font, colors and spacing for every page ---------- */
 body {
    margin: 0;
    background-color: #fafaf7;
@@ -79,7 +32,7 @@ main {
    padding: 24px 20px;
 }
 
-/* ---------- 2. Top bar: logo + menu. position: sticky keeps it at the top while scrolling ---------- */
+/* Top bar */
 .topbar {
    position: sticky;
    top: 0;
@@ -110,7 +63,7 @@ main {
    border-bottom: 4px solid #f6c445;
 }
 
-/* Small canary in the logo: spans placed with position: absolute inside a relative box */
+/* Logo canary */
 .logo-bird {
    position: relative;
    display: inline-block;
@@ -168,7 +121,7 @@ main {
    z-index: 3;
 }
 
-/* ---------- 3. Navigation menu with a drop-down list (shown on :hover) ---------- */
+/* Menu + drop-down */
 .menu {
    list-style-type: none;
    margin: 0;
@@ -216,7 +169,7 @@ main {
    display: block;
 }
 
-/* ---------- 4. Buttons (links and submit/reset inputs) ---------- */
+/* Buttons */
 .btn {
    display: inline-block;
    padding: 10px 22px;
@@ -247,7 +200,7 @@ main {
    color: #1f6f78;
 }
 
-/* ---------- 5. Home page hero and the CSS-drawn canary mascot ---------- */
+/* Home hero + mascot */
 .hero {
    display: flex;
    align-items: center;
@@ -334,7 +287,7 @@ main {
    z-index: 1;
 }
 
-/* ---------- 6. White content cards and the small XP label ---------- */
+/* Cards + XP label */
 .card {
    background-color: #ffffff;
    border: 1px solid #e3e6ea;
@@ -359,7 +312,7 @@ main {
    margin-left: 6px;
 }
 
-/* ---------- 7. Language cards and flags (flags are linear gradients with hard color stops) ---------- */
+/* Language cards + flags */
 .language-list {
    display: flex;
    flex-wrap: wrap;
@@ -407,7 +360,7 @@ main {
    background: linear-gradient(to right, #002395 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ed2939 66.6%);
 }
 
-/* ---------- 8. Home page: "How it works" steps, stats strip, flashcards and FAQ ---------- */
+/* Home sections */
 .steps {
    display: flex;
    flex-wrap: wrap;
@@ -521,7 +474,7 @@ main {
    color: #6b7785;
 }
 
-/* ---------- 9. Tables (vocabulary, course overview, facts); even rows are striped with :nth-child ---------- */
+/* Tables */
 table {
    width: 100%;
    border-collapse: collapse;
@@ -562,7 +515,7 @@ tfoot td {
    color: #1f6f78;
 }
 
-/* ---------- 10. Course page: header, lesson list rows (flexbox), phrasebook (2 columns), facts, culture ---------- */
+/* Course page */
 .course-header {
    display: flex;
    align-items: center;
@@ -672,7 +625,7 @@ tfoot td {
    font-size: 0.95em;
 }
 
-/* ---------- 11. Lesson page: header, back/next links and instructions ---------- */
+/* Lesson page */
 .lesson-header h1 {
    margin: 0 0 8px 0;
    font-size: 1.8em;
@@ -694,11 +647,7 @@ tfoot td {
    margin-top: 0;
 }
 
-/* Scroll progress bar along the bottom of the sticky top bar.
-   A normal @keyframes animation that scales the fill from 0 to full,
-   but its timeline is the scroll position (animation-timeline: scroll),
-   so it fills as the user scrolls down the lesson. Browsers without
-   support hide the bar (@supports). The 1ms duration is for Firefox. */
+/* Scroll progress bar */
 .scroll-progress {
    position: absolute;
    left: 0;
@@ -729,7 +678,7 @@ tfoot td {
    }
 }
 
-/* "Part 1 of 3" labels at the top of each quiz part */
+/* Part labels */
 .step-label {
    display: inline-block;
    margin: 0 0 6px 0;
@@ -746,7 +695,7 @@ tfoot td {
    background-color: #fdf4d7;
 }
 
-/* Full 100% progress bar on the celebration pages (track + fill) */
+/* Full progress bar */
 .progress {
    margin: 0 0 16px 0;
 }
@@ -786,7 +735,7 @@ tfoot td {
    from { width: 0%; }
 }
 
-/* Links that jump to each part of the lesson */
+/* Jump links */
 .part-links {
    list-style-type: none;
    padding: 0;
@@ -798,9 +747,7 @@ tfoot td {
    margin-right: 16px;
 }
 
-/* ---------- 12. Quiz part 1: multiple choice ----------
-   Each answer is a <details>. When clicked it gets the "open"
-   attribute, so [open] colors right answers green and wrong ones red. */
+/* Quiz part 1: multiple choice */
 .question {
    margin-bottom: 20px;
 }
@@ -857,7 +804,7 @@ tfoot td {
    color: #c0392b;
 }
 
-/* ---------- 13. Quiz part 2: fill in the blank ---------- */
+/* Quiz part 2: fill in the blank */
 .blank-row {
    font-size: 1.1em;
    margin: 12px 0;
@@ -878,10 +825,7 @@ tfoot td {
    border-bottom-color: #1f6f78;
 }
 
-/* "Close" feedback. Each blank's pattern matches the answer or a close
-   spelling. While typing, the input is :valid (close) or :invalid, and
-   the ~ selector shows the matching message after it. Nothing shows
-   while the blank is empty (:placeholder-shown). */
+/* Close / not quite feedback */
 .fb {
    display: none;
    margin-left: 10px;
@@ -919,7 +863,7 @@ tfoot td {
    font-size: 0.85em;
 }
 
-/* ---------- 14. Quiz part 3: matching drop-downs and answer key boxes ---------- */
+/* Quiz part 3: matching */
 select {
    padding: 6px 8px;
    font-family: inherit;
@@ -947,7 +891,7 @@ select:hover {
    color: #1f6f78;
 }
 
-/* ---------- 15. Finish bar with the Start over / Finish lesson buttons ---------- */
+/* Finish bar */
 .finish-bar {
    text-align: right;
    padding: 10px 0 20px 0;
@@ -958,7 +902,7 @@ select:hover {
    margin: 0 0 6px 0;
 }
 
-/* ---------- 16. Tip box (<aside>) ---------- */
+/* Tip box */
 .tip {
    background-color: #fdf4d7;
    border-left: 4px solid #f6c445;
@@ -971,7 +915,7 @@ select:hover {
    font-size: 1.1em;
 }
 
-/* ---------- 17. Celebration page: card, cheer, Next button and 8-second countdown bar ---------- */
+/* Celebration page */
 .celebrate {
    position: relative;
    overflow: hidden;
@@ -1024,7 +968,7 @@ select:hover {
    to   { width: 100%; }
 }
 
-/* Confetti: each <span> falls with @keyframes; :nth-child sets its spot, color and delay */
+/* Confetti */
 .confetti span {
    position: absolute;
    top: -20px;
@@ -1052,7 +996,7 @@ select:hover {
 .confetti span:nth-child(11) { left: 88%; background-color: #c0392b; animation-delay: 1.2s; }
 .confetti span:nth-child(12) { left: 96%; background-color: #1f6f78; animation-delay: 0.3s; }
 
-/* Check mark / trophy that "pops" in once, plus the stats boxes */
+/* Check mark + stats */
 .check {
    position: relative;
    z-index: 2;
@@ -1117,7 +1061,7 @@ select:hover {
    font-weight: 700;
 }
 
-/* ---------- 18. Small screens (phones): center things and use one column ---------- */
+/* Phones */
 @media screen and (max-width: 700px) {
    .topbar {
       justify-content: center;
@@ -1152,13 +1096,650 @@ select:hover {
    }
 }
 
-/* Printing a lesson: hide the menu, progress bar and buttons */
+.menu .xp-badge-item {
+   vertical-align: middle;
+}
+
+.xp-badge {
+   display: inline-block;
+   margin-left: 8px;
+   padding: 3px 10px;
+   background-color: #fdf4d7;
+   color: #8a6a10;
+   font-size: 0.9em;
+   font-weight: 700;
+   border-radius: 12px;
+}
+
+.dropdown.open .submenu {
+   display: block;
+}
+
+.progress-fill {
+   background-color: #1f6f78;
+   transition: width 0.3s;
+}
+
+.quiz-progress {
+   margin-top: 4px;
+}
+
+.quiz-status {
+   font-weight: 700;
+}
+
+.question.answered .choice:not([open]) summary {
+   opacity: 0.5;
+   cursor: default;
+}
+
+.question.answered .choice:not([open]) summary:hover {
+   border-color: #e3e6ea;
+}
+
+.match-right select {
+   border-color: #2e8b57;
+   background-color: #e6f4ec;
+   color: #22313f;
+   opacity: 1;
+}
+
+.match-wrong select {
+   border-color: #c0392b;
+   background-color: #fbeaea;
+}
+
+.match-fb {
+   margin-left: 10px;
+   font-size: 0.9em;
+}
+
+.match-right .match-fb {
+   color: #2e8b57;
+}
+
+.match-wrong .match-fb {
+   color: #c0392b;
+}
+
+.key-note {
+   font-weight: 400;
+   font-size: 0.85em;
+   color: #9aa3ad;
+}
+
+.scroll-progress.js-scroll {
+   display: block;
+}
+
+.js-scroll .scroll-progress-fill {
+   animation: none;
+   transition: transform 0.1s linear;
+}
+
+.perfect {
+   font-weight: 700;
+   color: #2e8b57;
+}
+
+.btn-stay {
+   font-size: 0.9em;
+   padding: 6px 16px;
+}
+
+.lesson-row.completed .num {
+   background-color: #2e8b57;
+   color: #ffffff;
+}
+
+.lesson-status {
+   color: #2e8b57;
+   font-weight: 700;
+}
+
+.course-xp {
+   font-weight: 700;
+   color: #1f6f78;
+}
+
+.card-progress {
+   color: #2e8b57;
+   font-weight: 700;
+}
+
+.reset-progress {
+   text-align: right;
+   margin-bottom: 0;
+}
+
+/* Printing */
 @media print {
-   .topbar, .finish-bar, .part-links, .mascot, .progress {
+   .topbar, .finish-bar, .part-links, .mascot, .progress, .btn-stay {
       display: none;
    }
 
    body {
       background-color: #ffffff;
+   }
+}
+
+/* Final project pages */
+
+/* Search bar */
+.search-form {
+   display: flex;
+   align-items: center;
+   margin: 6px 12px;
+}
+
+.search-input {
+   width: 200px;
+   padding: 7px 10px;
+   font-family: inherit;
+   font-size: 0.95em;
+   border: 1px solid #c9ced4;
+   border-radius: 8px 0 0 8px;
+}
+
+.search-input:hover {
+   border-color: #1f6f78;
+}
+
+.search-form .btn-small {
+   margin: 0;
+   border-radius: 0 8px 8px 0;
+}
+
+.btn-small {
+   padding: 7px 14px;
+   font-size: 0.9em;
+}
+
+.btn-full {
+   display: block;
+   width: 100%;
+   margin: 10px 0 0 0;
+}
+
+/* Hidden labels */
+.hidden-label {
+   position: absolute;
+   left: -9999px;
+}
+
+/* Splash screen */
+.splash-page {
+   background: linear-gradient(160deg, #1f6f78, #17565d);
+}
+
+.splash {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   min-height: 100vh;
+   text-align: center;
+   color: #ffffff;
+}
+
+.splash .mascot {
+   animation: bob 1.4s ease-in-out 0s infinite alternate;
+}
+
+/* Bobbing mascot */
+@keyframes bob {
+   from { transform: translateY(0px); }
+   to   { transform: translateY(-12px); }
+}
+
+.splash-title {
+   font-size: 3.2em;
+   margin: 10px 0 0 0;
+}
+
+.splash-title .accent {
+   color: #f6c445;
+}
+
+.splash-tagline {
+   font-size: 1.2em;
+   margin: 6px 0 24px 0;
+}
+
+.splash-track {
+   width: 240px;
+   height: 6px;
+   margin-bottom: 24px;
+   background-color: rgba(255, 255, 255, 0.25);
+   border-radius: 3px;
+   overflow: hidden;
+}
+
+.splash-fill {
+   height: 100%;
+   background-color: #f6c445;
+   animation: countdown 4s linear 0s 1 normal forwards;
+}
+
+/* Splash buttons */
+.btn-light {
+   background-color: #ffffff;
+   color: #1f6f78;
+   border-color: #ffffff;
+}
+
+.btn-light:hover {
+   background-color: #fdf4d7;
+   color: #1f6f78;
+}
+
+.btn-outline-light {
+   background-color: transparent;
+   color: #ffffff;
+   border-color: #ffffff;
+}
+
+.btn-outline-light:hover {
+   background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Log in + sign up */
+.auth-page {
+   max-width: 440px;
+}
+
+.auth-card h1 {
+   margin: 0 0 4px 0;
+}
+
+.form-row {
+   margin: 0 0 14px 0;
+}
+
+.form-row label {
+   display: block;
+   font-weight: 700;
+   margin-bottom: 4px;
+}
+
+/* Form fields */
+.field {
+   box-sizing: border-box;
+   width: 100%;
+   padding: 9px 10px;
+   font-family: inherit;
+   font-size: 1em;
+   color: #22313f;
+   background-color: #ffffff;
+   border: 1px solid #c9ced4;
+   border-radius: 8px;
+}
+
+.field:hover {
+   border-color: #1f6f78;
+}
+
+/* Radio buttons */
+.choice-row {
+   border: 1px solid #e3e6ea;
+   border-radius: 8px;
+   padding: 8px 14px;
+}
+
+.choice-row legend {
+   font-weight: 700;
+   padding: 0 4px;
+}
+
+.choice-row label {
+   display: inline-block;
+   margin-right: 18px;
+   font-weight: 400;
+}
+
+/* Form messages */
+.form-message {
+   color: #c0392b;
+   font-weight: 700;
+   margin: 0;
+}
+
+.auth-switch {
+   text-align: center;
+   margin-bottom: 0;
+   color: #6b7785;
+}
+
+/* Home welcome + quick links */
+.welcome h1 {
+   margin: 0 0 4px 0;
+}
+
+.quick-links {
+   display: flex;
+   flex-wrap: wrap;
+   list-style-type: none;
+   padding: 0;
+   margin: 14px 0 0 0;
+}
+
+.quick-links li {
+   flex: 1;
+   min-width: 170px;
+   margin: 5px;
+}
+
+.quick-links a {
+   display: block;
+   padding: 12px 14px;
+   font-weight: 400;
+   color: #6b7785;
+   text-decoration: none;
+   border: 1px solid #e3e6ea;
+   border-top: 4px solid #1f6f78;
+   border-radius: 8px;
+   transition: box-shadow 0.2s;
+}
+
+.quick-links li:nth-child(2) a { border-top-color: #f6c445; }
+.quick-links li:nth-child(3) a { border-top-color: #2e8b57; }
+.quick-links li:nth-child(4) a { border-top-color: #e8873a; }
+
+.quick-links a:hover {
+   box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.quick-links strong {
+   display: block;
+   font-size: 1.1em;
+   color: #22313f;
+}
+
+/* Loading placeholders */
+.skeleton-line {
+   display: block;
+   height: 14px;
+   margin: 10px 0;
+   border-radius: 4px;
+   background: linear-gradient(to right, #eceff2 0%, #f7f8f9 50%, #eceff2 100%);
+   background-size: 200% 100%;
+   animation: shimmer 1.4s linear 0s infinite normal;
+}
+
+.skeleton-line.short {
+   width: 40%;
+}
+
+@keyframes shimmer {
+   from { background-position: 100% 0; }
+   to   { background-position: -100% 0; }
+}
+
+.source-note {
+   font-size: 0.85em;
+   color: #9aa3ad;
+   margin-bottom: 0;
+}
+
+/* Inline form */
+.inline-form {
+   display: flex;
+   align-items: center;
+   flex-wrap: wrap;
+}
+
+.inline-form label {
+   font-weight: 700;
+   margin-right: 10px;
+}
+
+.inline-form .field {
+   width: 200px;
+   margin-right: 10px;
+}
+
+/* Translator */
+.translator {
+   display: flex;
+   flex-wrap: wrap;
+}
+
+.translator-box {
+   flex: 1;
+   min-width: 240px;
+   margin: 6px;
+}
+
+.translator-box label {
+   display: block;
+   font-weight: 700;
+   margin-bottom: 4px;
+}
+
+.translator-box select {
+   margin-bottom: 8px;
+}
+
+.translator-box textarea {
+   resize: vertical;
+}
+
+.output-box {
+   min-height: 118px;
+   padding: 10px;
+   border: 1px solid #e3e6ea;
+   border-radius: 8px;
+   background-color: #f6f8f9;
+   color: #6b7785;
+}
+
+/* Result lists */
+.history-list {
+   list-style-type: none;
+   padding: 0;
+   margin: 0;
+}
+
+.history-list li {
+   padding: 8px 0;
+   border-bottom: 1px solid #e3e6ea;
+}
+
+.empty-state {
+   color: #9aa3ad;
+}
+
+/* Search page */
+.big-search {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+}
+
+.big-search .field {
+   flex: 1;
+   min-width: 200px;
+   margin-right: 8px;
+}
+
+.big-search .choice-row {
+   width: 100%;
+   margin-top: 12px;
+}
+
+.results {
+   display: flex;
+   flex-wrap: wrap;
+}
+
+.result-card {
+   flex: 1;
+   min-width: 250px;
+   margin: 0 6px 22px 6px;
+}
+
+/* Profile page */
+.profile-card {
+   display: flex;
+   align-items: center;
+}
+
+.profile-card h1 {
+   margin: 0;
+}
+
+.profile-card .instructions {
+   margin: 4px 0 0 0;
+}
+
+/* Avatar */
+.avatar {
+   width: 70px;
+   height: 70px;
+   line-height: 70px;
+   margin-right: 20px;
+   text-align: center;
+   font-size: 2em;
+   font-weight: 700;
+   color: #22313f;
+   background-color: #f6c445;
+   border-radius: 50%;
+}
+
+.hearts {
+   color: #c0392b;
+   letter-spacing: 2px;
+}
+
+/* Hearts */
+.hearts .heart {
+   display: inline;
+   padding: 0;
+   font-size: 1em;
+}
+
+.card h1 {
+   margin-top: 0;
+}
+
+.big-search {
+   margin-bottom: 12px;
+}
+
+/* Lost heart */
+.heart.lost {
+   color: #e3e6ea;
+}
+
+meter {
+   width: 100%;
+   height: 16px;
+}
+
+/* Phones */
+@media screen and (max-width: 700px) {
+   .search-form {
+      width: 100%;
+      margin: 8px 0;
+   }
+
+   .search-input {
+      flex: 1;
+   }
+
+   .splash-title {
+      font-size: 2.4em;
+   }
+
+   .profile-card {
+      flex-direction: column;
+      text-align: center;
+   }
+
+   .avatar {
+      margin: 0 0 10px 0;
+   }
+}
+
+/* API results */
+
+.form-message.success {
+   color: #2e8b57;
+}
+
+/* API error */
+.api-error {
+   color: #c0392b;
+}
+
+.output-box.has-result {
+   color: #22313f;
+   font-size: 1.15em;
+}
+
+.lang-pair {
+   color: #9aa3ad;
+   font-size: 0.85em;
+}
+
+/* Wikipedia summary */
+.wiki-summary {
+   display: flex;
+   align-items: flex-start;
+}
+
+.wiki-thumb {
+   width: 120px;
+   margin-right: 16px;
+   border-radius: 6px;
+   border: 1px solid #e3e6ea;
+}
+
+.wiki-text h3 {
+   margin: 0 0 6px 0;
+}
+
+.wiki-text p {
+   margin: 0 0 8px 0;
+}
+
+/* Flags */
+.flag-img {
+   width: 32px;
+   border: 1px solid #e3e6ea;
+   vertical-align: middle;
+}
+
+.country-result .country-details {
+   color: #6b7785;
+}
+
+/* Word of the day */
+.wotd-english {
+   font-size: 1.8em;
+   font-weight: 700;
+   color: #1f6f78;
+   margin: 0 0 6px 0;
+}
+
+.wotd-list {
+   list-style-type: none;
+   padding: 0;
+   margin: 0 0 8px 0;
+}
+
+.wotd-list li {
+   display: inline-block;
+   margin-right: 24px;
+   font-size: 1.1em;
+}
+
+@media screen and (max-width: 700px) {
+   .wiki-summary {
+      flex-direction: column;
+   }
+
+   .wiki-thumb {
+      margin: 0 0 10px 0;
    }
 }

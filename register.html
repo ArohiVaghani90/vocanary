@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<!-- Create Account  -->
+
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Create a free VoCanary account." />
+      <meta name="keywords" content="learn Spanish, learn French, translate, language lessons" />
+      <title>Create Account | VoCanary</title>
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
+   </head>
+
+   <body>
+
+      <header class="topbar">
+         <!-- Top bar -->
+         <a class="logo" href="index.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <nav>
+            <ul class="menu">
+               <li><a href="login.html">Log in</a></li>
+               <li><a href="register.html">Sign up</a></li>
+            </ul>
+         </nav>
+      </header>
+
+      <main class="auth-page">
+         <section class="card auth-card">
+            <h1>Create your account</h1>
+            <p class="instructions">It's free. Start learning in less than a minute.</p>
+
+            <form id="register-form" action="login.html" method="get" autocomplete="off">
+
+               <p class="form-row">
+                  <label for="reg-name">Your name</label>
+                  <input class="field" type="text" id="reg-name" required="required" autofocus="autofocus" placeholder="e.g. Maria" maxlength="40" />
+               </p>
+
+               <p class="form-row">
+                  <label for="reg-email">E-mail</label>
+                  <input class="field" type="email" id="reg-email" required="required" placeholder="you@example.com" />
+               </p>
+
+               <!-- At least 8 characters -->
+               <p class="form-row">
+                  <label for="reg-password">Password</label>
+                  <input class="field" type="password" id="reg-password" required="required" pattern=".{8,}" title="At least 8 characters" placeholder="At least 8 characters" />
+               </p>
+
+               <p class="form-row">
+                  <label for="reg-confirm">Confirm password</label>
+                  <input class="field" type="password" id="reg-confirm" required="required" placeholder="Type it again" />
+               </p>
+
+               <fieldset class="form-row choice-row">
+                  <legend>I want to learn</legend>
+                  <label><input type="radio" name="reg-language" id="reg-spanish" value="spanish" checked="checked" /> Spanish</label>
+                  <label><input type="radio" name="reg-language" id="reg-french" value="french" /> French</label>
+               </fieldset>
+
+               <p class="form-row">
+                  <label for="reg-goal">Daily goal</label>
+                  <select class="field" id="reg-goal">
+                     <option value="5">5 minutes a day (casual)</option>
+                     <option value="10" selected="selected">10 minutes a day (regular)</option>
+                     <option value="15">15 minutes a day (serious)</option>
+                     <option value="20">20 minutes a day (intense)</option>
+                  </select>
+               </p>
+
+               <!-- Error message -->
+               <p class="form-message" id="register-message"></p>
+
+               <input class="btn btn-full" type="submit" value="Create account" />
+            </form>
+
+            <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+         </section>
+      </main>
+
+   </body>
+</html>

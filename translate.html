@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<!-- Translator -->
+
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Translate words and phrases between English, Spanish and French." />
+      <meta name="keywords" content="learn Spanish, learn French, translate, language lessons" />
+      <title>Translator | VoCanary</title>
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
+   </head>
+
+   <body>
+
+      <header class="topbar">
+         <!-- Logo -->
+         <a class="logo" href="home.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <!-- Search bar -->
+         <form class="search-form" action="search.html" method="get">
+            <label class="hidden-label" for="top-search">Search</label>
+            <input class="search-input" type="search" id="top-search" name="q" placeholder="Search words..." required="required" />
+            <input class="btn btn-small" type="submit" value="Search" />
+         </form>
+         <nav>
+            <ul class="menu">
+               <li><a href="home.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu -->
+                  <a href="home.html#languages">Learn &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+               <li><a href="translate.html">Translate</a></li>
+               <li><a href="explore.html">Explore</a></li>
+               <li><a href="profile.html">Profile</a></li>
+               <li><a href="login.html">Log out</a></li>
+            </ul>
+         </nav>
+      </header>
+
+      <main>
+         <section class="card">
+            <h1>Translator</h1>
+            <p class="instructions">Type a word or a short phrase and pick the languages.</p>
+
+            <form id="translate-form" action="translate.html" method="get" autocomplete="off">
+               <div class="translator">
+
+                  <div class="translator-box">
+                     <label for="translate-from">From</label>
+                     <select class="field" id="translate-from">
+                        <option value="en" selected="selected">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                     </select>
+                     <textarea class="field" id="translate-input" rows="5" maxlength="500" required="required" placeholder="e.g. Where is the train station?"></textarea>
+                  </div>
+
+                  <div class="translator-box">
+                     <label for="translate-to">To</label>
+                     <select class="field" id="translate-to">
+                        <option value="es" selected="selected">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="en">English</option>
+                     </select>
+                     <!-- MyMemory API -->
+                     <div class="output-box" id="translate-output">Your translation will appear here.</div>
+                  </div>
+
+               </div>
+
+               <p class="form-message" id="translate-message"></p>
+               <p>
+                  <input class="btn" type="submit" value="Translate" />
+
+                  <button class="btn btn-secondary" type="button" id="save-word">Save to my words</button>
+               </p>
+            </form>
+         </section>
+
+         <section class="card">
+            <h2>Recent translations</h2>
+            <ul class="history-list" id="translate-history">
+               <li class="empty-state">No translations yet. Try one above!</li>
+            </ul>
+         </section>
+      </main>
+
+   </body>
+</html>
