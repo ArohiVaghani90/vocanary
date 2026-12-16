@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<!-- Profile -->
+
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Your VoCanary profile, XP, streak, hearts and saved words." />
+      <meta name="keywords" content="learn Spanish, learn French, translate, language lessons" />
+      <title>Profile | VoCanary</title>
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
+   </head>
+
+   <body>
+
+      <header class="topbar">
+         <!-- Logo -->
+         <a class="logo" href="home.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <!-- Search bar -->
+         <form class="search-form" action="search.html" method="get">
+            <label class="hidden-label" for="top-search">Search</label>
+            <input class="search-input" type="search" id="top-search" name="q" placeholder="Search words..." required="required" />
+            <input class="btn btn-small" type="submit" value="Search" />
+         </form>
+         <nav>
+            <ul class="menu">
+               <li><a href="home.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu -->
+                  <a href="home.html#languages">Learn &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+               <li><a href="translate.html">Translate</a></li>
+               <li><a href="explore.html">Explore</a></li>
+               <li><a href="profile.html">Profile</a></li>
+               <li><a href="login.html">Log out</a></li>
+            </ul>
+         </nav>
+      </header>
+
+      <main>
+         <!-- User info -->
+         <section class="card profile-card">
+
+            <div class="avatar" id="profile-initial">?</div>
+            <div>
+
+               <h1 id="profile-name">Your profile</h1>
+               <p class="instructions">
+                  <span id="profile-email">Not signed in</span> &middot;
+                  Learning <span id="profile-language">-</span> &middot;
+                  Joined <span id="profile-joined">-</span>
+               </p>
+            </div>
+         </section>
+
+         <!-- Stats -->
+
+         <div class="stats">
+            <div class="stat"><strong>Total XP</strong><span id="stat-xp">0</span></div>
+            <div class="stat"><strong>&#128293; Day streak</strong><span id="stat-streak">0</span></div>
+            <div class="stat"><strong>Lessons done</strong><span id="stat-lessons">0</span></div>
+            <div class="stat"><strong>Hearts</strong>
+               <!-- Hearts -->
+               <span class="hearts" id="stat-hearts"><span class="heart">&hearts;</span><span class="heart">&hearts;</span><span class="heart">&hearts;</span><span class="heart">&hearts;</span><span class="heart">&hearts;</span></span>
+            </div>
+         </div>
+
+         <!-- Daily goal -->
+         <section class="card">
+            <h2>Today's goal</h2>
+
+            <meter id="goal-meter" value="0" min="0" max="10">0 of 10 minutes</meter>
+            <p class="instructions" id="goal-text">0 of 10 minutes today. Finish a lesson to start your streak!</p>
+         </section>
+
+         <!-- Lessons finished -->
+         <section class="card">
+            <h2>Lessons finished</h2>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Lesson</th>
+                     <th>Best score</th>
+                     <th>Correct</th>
+                  </tr>
+               </thead>
+
+               <tbody id="progress-rows">
+                  <tr><td colspan="3" class="empty-state">No lessons finished yet. <a href="home.html#languages">Start one</a></td></tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- Saved words -->
+         <section class="card">
+            <h2>My words</h2>
+
+            <ul class="history-list" id="saved-words">
+               <li class="empty-state">No saved words yet. Save some on the <a href="translate.html">Translator</a>.</li>
+            </ul>
+         </section>
+
+         <!-- Settings -->
+         <section class="card">
+            <h2>Settings</h2>
+
+            <form id="settings-form" action="profile.html" method="get">
+               <p class="form-row">
+                  <label for="set-name">Name</label>
+                  <input class="field" type="text" id="set-name" maxlength="40" placeholder="Your name" />
+               </p>
+               <p class="form-row">
+                  <label for="set-language">Learning</label>
+                  <select class="field" id="set-language">
+                     <option value="spanish">Spanish</option>
+                     <option value="french">French</option>
+                  </select>
+               </p>
+               <p class="form-row">
+                  <label for="set-goal">Daily goal</label>
+                  <select class="field" id="set-goal">
+                     <option value="5">5 minutes</option>
+                     <option value="10" selected="selected">10 minutes</option>
+                     <option value="15">15 minutes</option>
+                     <option value="20">20 minutes</option>
+                  </select>
+               </p>
+               <p class="form-message" id="settings-message"></p>
+               <input class="btn" type="submit" value="Save settings" />
+
+               <button class="btn btn-secondary" type="button" id="reset-all">Reset my progress</button>
+               <a class="btn btn-secondary" href="login.html" id="logout-link">Log out</a>
+            </form>
+         </section>
+      </main>
+
+   </body>
+</html>

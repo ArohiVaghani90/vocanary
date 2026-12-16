@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<!-- Explore Page -->
+
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Explore where Spanish and French are spoken around the world." />
+      <meta name="keywords" content="learn Spanish, learn French, translate, language lessons" />
+      <title>Explore | VoCanary</title>
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+      <link rel="stylesheet" type="text/css" href="style.css" />
+      <!-- Quizzes and XP -->
+      <script src="script.js" defer="defer"></script>
+      <!-- Accounts, APIs and search -->
+      <script src="features.js" defer="defer"></script>
+   </head>
+
+   <body>
+
+      <header class="topbar">
+         <!-- Logo -->
+         <a class="logo" href="home.html">
+            <span class="logo-bird">
+               <span class="lb-beak"></span>
+               <span class="lb-body"></span>
+               <span class="lb-wing"></span>
+               <span class="lb-eye"></span>
+            </span>
+            <span class="logo-text">Vo<span class="accent">Canary</span></span>
+         </a>
+         <!-- Search bar -->
+         <form class="search-form" action="search.html" method="get">
+            <label class="hidden-label" for="top-search">Search</label>
+            <input class="search-input" type="search" id="top-search" name="q" placeholder="Search words..." required="required" />
+            <input class="btn btn-small" type="submit" value="Search" />
+         </form>
+         <nav>
+            <ul class="menu">
+               <li><a href="home.html">Home</a></li>
+               <li class="dropdown">
+                  <!-- Drop-down menu -->
+                  <a href="home.html#languages">Learn &#9662;</a>
+                  <ul class="submenu">
+                     <li><a href="spanish.html">Spanish</a></li>
+                     <li><a href="french.html">French</a></li>
+                  </ul>
+               </li>
+               <li><a href="translate.html">Translate</a></li>
+               <li><a href="explore.html">Explore</a></li>
+               <li><a href="profile.html">Profile</a></li>
+               <li><a href="login.html">Log out</a></li>
+            </ul>
+         </nav>
+      </header>
+
+      <main>
+         <section class="card">
+            <h1>Explore the world of a language</h1>
+
+            <form class="inline-form" action="explore.html" method="get">
+               <label for="explore-lang">Language</label>
+               <select class="field" id="explore-lang" name="lang">
+                  <option value="spanish">Spanish</option>
+                  <option value="french">French</option>
+               </select>
+               <input class="btn btn-small" type="submit" value="Show" />
+            </form>
+         </section>
+
+         <!-- Wikipedia API -->
+         <section class="card">
+            <h2 id="language-title">About the language</h2>
+            <div id="language-summary">
+               <span class="skeleton-line"></span>
+               <span class="skeleton-line"></span>
+               <span class="skeleton-line"></span>
+               <span class="skeleton-line"></span>
+            </div>
+            <p class="source-note">Source: Wikipedia</p>
+         </section>
+
+         <section class="card">
+            <h2>Where it's spoken <span class="xp" id="country-count">...</span></h2>
+            <table>
+               <caption>Countries where it is an official language</caption>
+               <thead>
+                  <tr>
+                     <th>Flag</th>
+                     <th>Country</th>
+                     <th>Capital</th>
+                     <th>Population</th>
+                     <th>Continent</th>
+                  </tr>
+               </thead>
+               <!-- Wikidata API -->
+               <tbody id="country-rows">
+                  <tr class="skeleton-row">
+                     <td><span class="skeleton-line short"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                  </tr>
+                  <tr class="skeleton-row">
+                     <td><span class="skeleton-line short"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                  </tr>
+                  <tr class="skeleton-row">
+                     <td><span class="skeleton-line short"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                     <td><span class="skeleton-line"></span></td>
+                  </tr>
+               </tbody>
+            </table>
+            <p class="source-note">Source: Wikidata</p>
+         </section>
+      </main>
+
+   </body>
+</html>
